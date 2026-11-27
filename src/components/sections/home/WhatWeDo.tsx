@@ -19,8 +19,8 @@ import { SmartLink } from "@/components/ui/SmartLink";
 const { whatWeDo } = home;
 
 /**
- * Home "What we do" (light, surface). Three big rows: index · title · chips ·
- * arrow, hairlines between. Fine pointer ≥1024: I7 hover-follow photo.
+ * Home "What we do" (light, surface). Three big rows: title · chips · arrow,
+ * hairlines between (numbers removed, client call 2026-11-28). Fine pointer ≥1024: I7 hover-follow photo.
  * Touch / smaller: the first tap on a row expands it and shows its photo
  * inline (4:3); a second tap, or the arrow, follows the link. Every row is a
  * real link in the HTML.
@@ -56,23 +56,20 @@ export function WhatWeDo() {
                       setExpanded(i);
                     }
                   }}
-                  className="group/row grid grid-cols-[auto_1fr_auto] items-center gap-x-gutter gap-y-4 py-[calc(var(--s-section-gap)*0.28)] lg:grid-cols-[calc(96*var(--multiplier))_1fr_auto_auto]"
+                  className="group/row grid grid-cols-[1fr_auto] items-center gap-x-gutter gap-y-4 py-[calc(var(--s-section-gap)*0.28)] lg:grid-cols-[1fr_auto_auto]"
                 >
-                  <span className="type-eyebrow self-start pt-[0.6em] text-muted lg:self-center lg:pt-0">
-                    {row.index}
-                  </span>
                   <MaskText
                     as="h3"
                     className="type-row text-ink transition-colors duration-300 ease-heal group-hover/row:text-brand"
                     lines={row.title}
                   />
-                  <span className="col-start-3 row-start-1 grid size-12 place-items-center rounded-full border border-hairline text-ink transition-colors duration-300 ease-heal group-hover/row:border-brand group-hover/row:bg-brand group-hover/row:text-on-brand lg:col-start-4">
+                  <span className="col-start-2 row-start-1 grid size-12 place-items-center rounded-full border border-hairline text-ink transition-colors duration-300 ease-heal group-hover/row:border-brand group-hover/row:bg-brand group-hover/row:text-on-brand lg:col-start-3">
                     <Icon
                       name="arrow"
                       className="transition-transform duration-300 ease-heal group-hover/row:translate-x-1 group-hover/row:-translate-y-1"
                     />
                   </span>
-                  <span className="col-span-3 col-start-1 flex flex-wrap gap-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:justify-end">
+                  <span className="col-span-2 col-start-1 flex flex-wrap gap-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-end">
                     {row.chips.map((chip) => (
                       <span
                         key={chip}

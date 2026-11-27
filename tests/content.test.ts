@@ -98,7 +98,7 @@ describe("content copy rules", () => {
 
 describe("photos", () => {
   const refs = collect((v) => {
-    if (v.key === "photo" && typeof v.value === "string") return v.value;
+    if (/photo$/i.test(v.key) && typeof v.value === "string") return v.value;
     if (v.key === "collage" && typeof v.value === "string") return v.value;
     return undefined;
   });
@@ -123,7 +123,7 @@ describe("pending values", () => {
     expect(site.stores.dotmed).toBeNull();
     expect(site.social.linkedin).toBeNull();
     expect(site.contact.hours).toBeNull();
-    expect(home.weBuy.tiles.filter((t) => t === null)).toHaveLength(1);
+    expect(home.heal365.url).toBeNull();
     expect(about.team.people[0]?.role).toBeNull();
   });
 
@@ -152,5 +152,12 @@ describe("source files", () => {
   it("never animates mask-size", () => {
     const bad = src.filter((f) => /mask-size|maskSize/.test(readFileSync(f, "utf8")));
     expect(bad).toEqual([]);
+  });
+});
+
+describe("service pages", () => {
+  it("offers every service page as a service request option", () => {
+    const options: readonly string[] = forms.serviceForm.fields.serviceType.options;
+    for (const page of service.categories.pages) expect(options, page.slug).toContain(page.title);
   });
 });

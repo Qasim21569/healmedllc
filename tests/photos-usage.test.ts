@@ -20,7 +20,7 @@ describe("photo files", () => {
         });
       } else if (v && typeof v === "object") {
         for (const [k, x] of Object.entries(v)) {
-          if (k === "photo" && typeof x === "string") used.add(x);
+          if (/photo$/i.test(k) && typeof x === "string") used.add(x);
           walk(x, k);
         }
       }

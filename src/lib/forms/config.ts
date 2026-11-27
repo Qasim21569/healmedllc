@@ -63,7 +63,7 @@ export const formConfigs: Record<FormKind, FormConfig> = {
       email,
       phone,
       organization,
-      { name: "equipmentType", kind: "select", ...serviceForm.fields.equipmentType },
+      { name: "serviceType", kind: "select", ...serviceForm.fields.serviceType },
       { name: "makeModel", kind: "text", ...serviceForm.fields.makeModel },
       { name: "issue", kind: "textarea", required: true, wide: true, ...serviceForm.fields.issue },
       { name: "urgency", kind: "chips", wide: true, ...serviceForm.fields.urgency },

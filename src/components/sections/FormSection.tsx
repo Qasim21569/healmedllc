@@ -19,6 +19,7 @@ export function FormSection({
   h2,
   lead,
   photo,
+  defaults,
 }: {
   id: string;
   kind: FormKind;
@@ -26,6 +27,7 @@ export function FormSection({
   h2: Lines;
   lead: Lines;
   photo?: PhotoId;
+  defaults?: Record<string, string>;
 }) {
   return (
     <Section theme="light" surface id={id} labelledBy={`${id}-title`}>
@@ -40,7 +42,7 @@ export function FormSection({
             </RevealImage>
           )}
         </div>
-        <HealForm kind={kind} />
+        <HealForm kind={kind} defaults={defaults} />
       </div>
     </Section>
   );

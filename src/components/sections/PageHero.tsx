@@ -51,8 +51,20 @@ export function PageHero({
             </SmartLink>
           </li>
           <li aria-hidden="true">/</li>
+          {breadcrumb.parent && (
+            <>
+              <li>
+                <SmartLink
+                  href={breadcrumb.parent.href}
+                  className="underline-offset-4 hover:text-ink hover:underline"
+                >
+                  {breadcrumb.parent.label}
+                </SmartLink>
+              </li>
+              <li aria-hidden="true">/</li>
+            </>
+          )}
           <li aria-current="page" className="text-ink">
-            {breadcrumb.index ? `${breadcrumb.index} · ` : ""}
             {breadcrumb.label}
           </li>
         </ol>

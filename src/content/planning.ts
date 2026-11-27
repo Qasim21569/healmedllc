@@ -2,7 +2,6 @@ import type { Lines, PageHeroContent, Pending, PhotoId, Point } from "./types";
 
 export type PlanningService = {
   id: "consultation" | "capital-planning" | "asset-management";
-  index: string;
   pill: string;
   eyebrow: string;
   h2: Lines;
@@ -13,7 +12,7 @@ export type PlanningService = {
 
 export const planning = {
   hero: {
-    breadcrumb: { index: "01", label: "Equipment Planning" },
+    breadcrumb: { label: "Equipment Planning" },
     h1: {
       desktop: ["Plan the whole life", "of every device."],
       mobile: ["Plan the whole", "life of every", "device."],
@@ -43,9 +42,8 @@ export const planning = {
     items: [
       {
         id: "consultation",
-        index: "01",
         pill: "Consultation",
-        eyebrow: "01 · Consultation",
+        eyebrow: "Consultation",
         h2: { desktop: ["An engineer's view", "before you buy,", "upgrade or retire."] },
         lead: {
           desktop: [
@@ -68,9 +66,8 @@ export const planning = {
       },
       {
         id: "capital-planning",
-        index: "02",
         pill: "Capital planning",
-        eyebrow: "02 · Capital planning",
+        eyebrow: "Capital planning",
         h2: {
           desktop: ["Prioritize spending using", "clinical need, budget", "and lifecycle data."],
         },
@@ -90,9 +87,8 @@ export const planning = {
       },
       {
         id: "asset-management",
-        index: "03",
         pill: "Asset management",
-        eyebrow: "03 · Asset management",
+        eyebrow: "Asset management",
         h2: { desktop: ["Know what you own,", "where it is and when", "it needs attention."] },
         lead: {
           desktop: [
@@ -131,18 +127,15 @@ export const planning = {
     } satisfies Lines,
     steps: [
       {
-        index: "01",
         title: "Talk",
         // [confirm length] Draft: "A 30-minute call about your equipment and goals."
         body: { desktop: ["A call about your equipment", "and goals."] },
       },
       {
-        index: "02",
         title: "Review",
         body: { desktop: ["We audit the floor or your asset", "list and flag priorities."] },
       },
       {
-        index: "03",
         title: "Plan",
         body: { desktop: ["You get a written plan with", "timelines and budget ranges."] },
       },

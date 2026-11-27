@@ -2,7 +2,9 @@ import { shop } from "@/content/shop";
 import { Section } from "@/components/layout/Section";
 import { HealForm } from "@/components/forms/HealForm";
 import { PageHero } from "@/components/sections/PageHero";
+import { storeCtas } from "@/content/site";
 import { BreakoutTile } from "@/components/ui/BreakoutTile";
+import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { MaskText } from "@/components/ui/MaskText";
@@ -19,6 +21,7 @@ export const metadata = pageMetadata("/shop");
 export default function Page() {
   const { categories, stores, stockCheck } = shop;
   const liveStores = stores.cards.flatMap((c) => (c.url ? [{ ...c, url: c.url }] : []));
+  const categoryStores = storeCtas(categories.storeLabels);
 
   return (
     <>
@@ -39,6 +42,20 @@ export default function Page() {
               >
                 <MaskText as="p" className="type-body text-body" lines={item.body} delay={0.1} />
               </BreakoutTile>
+              {categoryStores.length > 0 && (
+                <Reveal delay={0.15 + i * 0.08} className="mt-5 flex flex-wrap gap-3">
+                  {categoryStores.map((cta, j) => (
+                    <Button
+                      key={cta.href}
+                      href={cta.href}
+                      external
+                      variant={j === 0 ? "primary" : "outline"}
+                    >
+                      {cta.label}
+                    </Button>
+                  ))}
+                </Reveal>
+              )}
             </li>
           ))}
         </ul>
@@ -60,7 +77,7 @@ export default function Page() {
                     "transition-[translate,box-shadow] duration-500 ease-heal [@media(pointer:fine)]:hover:-translate-y-1.5 [@media(pointer:fine)]:hover:shadow-floating",
                   )}
                 >
-                  <span className="type-label text-muted">{store.index}</span>
+                  <span className="type-label text-muted">{store.title}</span>
                   <span className="flex flex-col gap-4">
                     <span className="type-display">{store.name}</span>
                     <span className="type-body max-w-[36ch] text-body">

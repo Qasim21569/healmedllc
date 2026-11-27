@@ -14,10 +14,6 @@ To replace a photo: drop the new file in `public/photos/` and update `src`, `alt
 | --- | --- | --- |
 | 03 | https://images.unsplash.com/photo-1581090466619-e945d2e2980e | Unsplash License |
 | 04 | https://images.unsplash.com/photo-1630128295920-627fb9aff5a4 | Unsplash License |
-| 05 | https://images.unsplash.com/photo-1691935071222-c008a4ccc2ca | Unsplash License |
-| 06 | https://images.unsplash.com/photo-1595464144526-5fb181b74625 | Unsplash License |
-| 07 | https://images.unsplash.com/photo-1526930382372-67bf22c0fce2 | Unsplash License |
-| 09 | https://images.unsplash.com/photo-1517420704952-d9f39e95b43e | Unsplash License |
 | 11 | https://images.unsplash.com/photo-1518181835702-6eef8b4b2113 | Unsplash License |
 | 12 | https://images.unsplash.com/photo-1640955785023-1854685dae05 | Unsplash License |
 | 13 | https://images.unsplash.com/photo-1619641805634-b867f535071c | Unsplash License |
@@ -27,10 +23,9 @@ To replace a photo: drop the new file in `public/photos/` and update `src`, `alt
 | 17 | https://images.unsplash.com/photo-1764795850513-fa8a469a4600 | Unsplash License |
 | 18 | https://images.unsplash.com/photo-1769355104335-acef3aa4c9b6 | Unsplash License |
 | 19 | https://images.unsplash.com/photo-1664902273035-82c35762a0b1 | Unsplash License |
-| 20 | https://images.unsplash.com/photo-1691935071222-c008a4ccc2ca | Unsplash License |
 | 21 | https://images.unsplash.com/photo-1725859189283-eaeb03a0a1c9 | Unsplash License |
-| 22 | https://images.unsplash.com/photo-1518152006812-edab29b069ac | Unsplash License |
-| 26 | https://images.unsplash.com/photo-1760842543713-108c3cadbba1 | Unsplash License |
+| 24 | https://images.unsplash.com/photo-1666214282459-c7dff167ecc0 | Unsplash License |
+| 25 | https://images.unsplash.com/photo-1688565631957-0306970fdd74 | Unsplash License |
 | 27 | https://images.unsplash.com/photo-1630531210843-d6f343ad1f90 | Unsplash License |
 | 28 | https://images.unsplash.com/photo-1581092918056-0c4c3acd3789 | Unsplash License |
 | 29 | https://images.unsplash.com/photo-1630128295920-627fb9aff5a4 | Unsplash License |
@@ -45,4 +40,8 @@ To replace a photo: drop the new file in `public/photos/` and update `src`, `alt
 | 39 | https://images.unsplash.com/photo-1721332154191-ba5f1534266e | Unsplash License |
 | 40 | https://images.unsplash.com/photo-1620455800201-7f00aeef12ed | Unsplash License |
 | 41 | https://images.unsplash.com/photo-1710194572710-bbd92a2d3f9c | Unsplash License |
+| 42 | https://images.unsplash.com/photo-1581090466619-e945d2e2980e | Unsplash License |
+| 43 | https://images.unsplash.com/photo-1664902273035-82c35762a0b1 | Unsplash License |
+| 44 | https://images.unsplash.com/photo-1643618914793-7290ef46828f | Unsplash License |
+| 45 | https://images.unsplash.com/photo-1643618914793-7290ef46828f | Unsplash License |
 | map | OpenStreetMap tiles, violet tint | ODbL, credit on image |

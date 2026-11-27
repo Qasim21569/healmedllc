@@ -1,35 +1,46 @@
 import { home } from "@/content/home";
 import { storeCtas } from "@/content/site";
-import { present } from "@/lib/utils";
 import { Section } from "@/components/layout/Section";
 import { BreakoutTile } from "@/components/ui/BreakoutTile";
 import { Button } from "@/components/ui/Button";
-import { DriftColumns } from "@/components/ui/DriftColumns";
 import { PulseSteps } from "@/components/ui/PulseSteps";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Icon } from "@/components/ui/Icon";
-import { Photo } from "@/components/ui/Photo";
+import { MaskText } from "@/components/ui/MaskText";
 import { Reveal } from "@/components/ui/Reveal";
-import { SmartLink } from "@/components/ui/SmartLink";
 import { SectionHead } from "@/components/sections/SectionHead";
 
-const TILE_SIZES = "(min-width: 768px) 30vw, 45vw";
-
-/** Home "We buy" (light): I8 drift columns of I5 breakout tiles. */
-export function WeBuy() {
-  const { weBuy } = home;
-  const tiles = weBuy.tiles.filter(present);
+/**
+ * Home HEAL 365 promo (brand), in the old "We buy" slot (client call,
+ * 2026-11-28). Big wordmark left; h2, body and button right. The button goes
+ * to Contact until the portal URL is set in `home.heal365.url`.
+ */
+export function Heal365() {
+  const { heal365 } = home;
   return (
-    <Section theme="light" labelledBy="we-buy-title" className="overflow-x-clip">
-      <SectionHead eyebrow={weBuy.eyebrow} title={weBuy.h2} id="we-buy-title">
-        <Button href={weBuy.cta.href}>{weBuy.cta.label}</Button>
-      </SectionHead>
-      <div className="mt-[calc(var(--s-section-gap)*0.5)]">
-        <DriftColumns
-          items={tiles.map((tile, i) => (
-            <BreakoutTile key={tile.title} {...tile} sizes={TILE_SIZES} delay={(i % 3) * 0.08} />
-          ))}
-        />
+    <Section theme="brand" labelledBy="heal365-title">
+      <div className="grid grid-cols-1 gap-x-gutter gap-y-10 md:grid-cols-[1fr_1fr] md:items-end">
+        <div className="flex flex-col gap-6">
+          <Eyebrow>{heal365.eyebrow}</Eyebrow>
+          <MaskText as="p" className="type-display text-ink" lines={[heal365.wordmark]} />
+        </div>
+        <div className="flex flex-col gap-6">
+          <MaskText as="h2" id="heal365-title" className="type-h2 text-ink" lines={heal365.h2} />
+          <MaskText
+            as="p"
+            className="type-lead max-w-[42ch] text-body"
+            lines={heal365.body}
+            delay={0.1}
+          />
+          <Reveal delay={0.2}>
+            {heal365.url ? (
+              <Button href={heal365.url} external icon="arrow-up-right">
+                {heal365.ctaLive}
+              </Button>
+            ) : (
+              <Button href={heal365.cta.href}>{heal365.cta.label}</Button>
+            )}
+          </Reveal>
+        </div>
       </div>
     </Section>
   );
@@ -44,47 +55,6 @@ export function Lifecycle() {
       <div className="mt-[calc(var(--s-section-gap)*0.55)]">
         <PulseSteps steps={lifecycle.steps} />
       </div>
-    </Section>
-  );
-}
-
-/**
- * Home "Equipment we know" (light). Replaces the marquee (Qasim, 2026-11-18):
- * four calm photo cards, each linking to where that equipment is covered.
- */
-export function EquipmentRow() {
-  const { equipment } = home;
-  return (
-    <Section theme="light" labelledBy="equipment-row-title">
-      <Eyebrow>
-        <span id="equipment-row-title">{equipment.eyebrow}</span>
-      </Eyebrow>
-      <ul className="mt-[calc(var(--s-section-gap)*0.3)] grid grid-cols-2 gap-gutter lg:grid-cols-4">
-        {equipment.items.map((item, i) => (
-          <Reveal as="li" key={item.title} delay={i * 0.06}>
-            <SmartLink
-              href={item.href}
-              className="group/eq flex flex-col gap-3 transition-transform duration-300 ease-heal active:scale-[0.98]"
-            >
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-image">
-                <Photo
-                  id={item.photo}
-                  fill
-                  sizes="(min-width: 1024px) 23vw, 45vw"
-                  imageClassName="transition-transform duration-700 ease-heal [@media(pointer:fine)]:group-hover/eq:scale-[1.04]"
-                />
-              </span>
-              <span className="flex items-center justify-between gap-3 type-body text-ink">
-                {item.title}
-                <Icon
-                  name="arrow"
-                  className="text-brand transition-transform duration-300 ease-heal group-hover/eq:translate-x-1"
-                />
-              </span>
-            </SmartLink>
-          </Reveal>
-        ))}
-      </ul>
     </Section>
   );
 }

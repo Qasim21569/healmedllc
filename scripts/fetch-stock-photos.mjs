@@ -38,9 +38,19 @@ const slots = {
   "39": ["photo-1721332154191-ba5f1534266e", "r45"],
   "40": ["photo-1620455800201-7f00aeef12ed", "r32"],
   "41": ["photo-1710194572710-bbd92a2d3f9c", "r11"],
+  // 2026-11-28 client changes: Disposition categories and the service pages.
+  "24": ["photo-1666214282459-c7dff167ecc0", "r45"],
+  "25": ["photo-1688565631957-0306970fdd74", "r45"],
+  "42": ["photo-1581090466619-e945d2e2980e", "r219"],
+  "43": ["photo-1664902273035-82c35762a0b1", "r219"],
+  "44": ["photo-1643618914793-7290ef46828f", "r219", "centre"],
+  "45": ["photo-1643618914793-7290ef46828f", "r45"],
 };
+// Optional: SLOTS=24,25 node scripts/fetch-stock-photos.mjs <dir> to (re)build only those.
+const only = process.env.SLOTS?.split(",");
+if (only) for (const k of Object.keys(slots)) if (!only.includes(k)) delete slots[k];
 const report = {};
-for (const [slot, [id, ratio]] of Object.entries(slots)) {
+for (const [slot, [id, ratio, focus]] of Object.entries(slots)) {
   const raw = `${SRC}/${id}.jpg`;
   if (!existsSync(raw)) {
     const res = await fetch(`https://images.unsplash.com/${id}?w=3000&q=85&fm=jpg`);
@@ -54,7 +64,7 @@ for (const [slot, [id, ratio]] of Object.entries(slots)) {
   const tw = Math.round(w * scale), th = Math.round(h * scale);
   let q = 74, buf;
   do {
-    buf = await sharp(raw).resize(tw, th, { fit: "cover", position: "attention" }).webp({ quality: q }).toBuffer();
+    buf = await sharp(raw).resize(tw, th, { fit: "cover", position: focus === "centre" ? "centre" : "attention" }).webp({ quality: q }).toBuffer();
     q -= 6;
   } while (buf.length > (slot === "01" ? 450 : 350) * 1024 && q > 40);
   writeFileSync(`${OUT}/p${slot}.webp`, buf);

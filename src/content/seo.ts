@@ -8,6 +8,9 @@ export type RouteKey =
   | "/equipment-planning"
   | "/asset-disposition"
   | "/service"
+  | "/service/professional-services"
+  | "/service/biomedical-equipment-management"
+  | "/service/rural-healthcare"
   | "/about"
   | "/shop"
   | "/contact"
@@ -28,7 +31,7 @@ export const seo: Record<RouteKey, RouteSeo> = {
     title: "HEAL · Providing a second life to your asset",
     absolute: true,
     description:
-      "We plan, buy, service and responsibly retire hospital equipment from Sacramento, California. Engineer-led, fair value, data protected.",
+      "We plan, buy, service and responsibly retire hospital equipment, from Sacramento, California, for facilities nationwide. Engineer-led, fair value, data protected.",
   },
   "/equipment-planning": {
     title: "Medical Equipment Planning & Capital Planning",
@@ -41,9 +44,24 @@ export const seo: Record<RouteKey, RouteSeo> = {
       "Get a fair offer for surplus and retired medical equipment. Engineer-assessed value, decommissioning and responsible resale.",
   },
   "/service": {
-    title: "Ventilator, Ultrasound & Histology Equipment Repair",
+    title: "Biomedical Equipment Service, Nationwide",
     description:
-      "Repair, preventive maintenance and performance testing for ventilators, ultrasound and histology equipment.",
+      "Professional services, biomedical equipment management and budget-friendly rural healthcare service for facilities across the US.",
+  },
+  "/service/professional-services": {
+    title: "Medical Equipment Installation & Technicians on Demand",
+    description:
+      "Installation, de-installation and biomedical technicians on demand for hospitals and clinics nationwide.",
+  },
+  "/service/biomedical-equipment-management": {
+    title: "Biomedical Equipment Management, Repair & Calibration",
+    description:
+      "Service, repair, preventive maintenance and calibration for ventilators and other clinical equipment, nationwide.",
+  },
+  "/service/rural-healthcare": {
+    title: "Budget-Friendly Equipment Service for Rural Healthcare",
+    description:
+      "Affordable biomedical service, maintenance and refurbished equipment for rural hospitals and clinics on a tight budget.",
   },
   "/about": {
     title: "About HEAL",
@@ -66,6 +84,7 @@ export const seo: Record<RouteKey, RouteSeo> = {
   },
   "/terms": {
     title: "Terms of use",
-    description: "The terms that cover your use of the Heal Med LLC website.",
+    description:
+      "The terms that cover this website and the used medical equipment, supplies and services Heal Med LLC sells or provides.",
   },
 };

@@ -4,7 +4,7 @@ export type FaqItem = { question: string; answer: Pending<Lines> };
 
 export const disposition = {
   hero: {
-    breadcrumb: { index: "02", label: "Asset Disposition" },
+    breadcrumb: { label: "Asset Disposition" },
     h1: {
       desktop: ["We buy medical", "equipment."],
       mobile: ["We buy", "medical", "equipment."],
@@ -12,14 +12,14 @@ export const disposition = {
     lead: {
       desktop: [
         "Closing, upgrading or clearing space? Get a",
-        "fair offer for surplus and retired",
-        "equipment, and let us handle the rest.",
+        "fair offer for surplus equipment and",
+        "in-date supplies. We handle the rest.",
       ],
       mobile: [
         "Closing, upgrading or clearing",
         "space? Get a fair offer for surplus",
-        "and retired equipment, and let us",
-        "handle the rest.",
+        "equipment and in-date supplies,",
+        "and let us handle the rest.",
       ],
     },
     ctas: [
@@ -38,17 +38,13 @@ export const disposition = {
     } satisfies Lines,
     note: { desktop: ["Don't see your equipment?", "Send us the list anyway."] } satisfies Lines,
     noteCta: { label: "Send your list", href: "#offer" },
-    /** `null` = [confirm], renders nothing. */
+    /** Client call, 2026-11-28: four categories replace the equipment list. */
     tiles: [
-      { title: "Ventilators and respiratory", photo: "19", href: "#offer" },
-      { title: "Ultrasound systems and probes", photo: "20", href: "#offer" },
-      { title: "Patient monitoring", photo: "21", href: "#offer" },
-      { title: "Histology and lab", photo: "22", href: "#offer" },
-      null, // [confirm] Infusion pumps (photo 23)
-      null, // [confirm] Imaging (photo 24)
-      null, // [confirm] Surgical and OR (photo 25)
-      { title: "Parts, batteries, accessories", photo: "26", href: "#offer" },
-    ] satisfies readonly (Tile | null)[],
+      { title: "Medical equipment", photo: "04", href: "#offer" },
+      { title: "Imaging equipment", photo: "24", href: "#offer" },
+      { title: "In-date patient monitoring supplies", photo: "21", href: "#offer" },
+      { title: "In-date surgical supplies", photo: "25", href: "#offer" },
+    ] satisfies readonly Tile[],
   },
 
   howItWorks: {
@@ -56,24 +52,20 @@ export const disposition = {
     h2: { desktop: ["Four steps, one partner."] } satisfies Lines,
     steps: [
       {
-        index: "01",
         title: "Send your list",
         body: { desktop: ["Make, model, quantity and a few", "photos. A spreadsheet is fine."] },
       },
       {
-        index: "02",
         title: "Get an offer",
         body: { desktop: ["We review condition and market", "value and send a fair offer."] },
       },
       {
-        index: "03",
         title: "We remove and decommission",
         // [confirm logistics] Draft: "Pickup scheduled around your team;
         // data-bearing devices wiped." Renders title only until confirmed.
         body: null,
       },
       {
-        index: "04",
         title: "Get paid",
         // [confirm terms] Draft: "Payment once equipment is collected."
         body: null,
@@ -169,9 +161,9 @@ export const disposition = {
         question: "Where do you operate?",
         answer: {
           desktop: [
-            "We're based in Sacramento, California.",
-            "Tell us where your equipment is and",
-            "we'll let you know how we can help.",
+            "We're based in Sacramento, California,",
+            "and work with facilities nationwide.",
+            "Tell us where your equipment is.",
           ],
         },
       },

@@ -9,7 +9,7 @@ export type Person = {
 
 export const about = {
   hero: {
-    breadcrumb: { index: "04", label: "About" },
+    breadcrumb: { label: "About" },
     h1: {
       desktop: ["Good equipment deserves", "a second life."],
       mobile: ["Good equipment", "deserves a", "second life."],
@@ -36,29 +36,38 @@ export const about = {
   story: {
     id: "story",
     eyebrow: "Our story",
+    /** Client call, 2026-11-28: what HEAL does, in the client's words. */
     lead: {
       desktop: [
-        "HEAL started with one job: helping",
-        "healthcare facilities sell equipment",
-        "they no longer needed.",
+        "We help hospitals and healthcare",
+        "facilities retire their surplus and",
+        "in-date equipment, making sure it",
+        "is reused, resold or recycled",
+        "responsibly.",
       ],
       mobile: [
-        "HEAL started with",
-        "one job: helping",
-        "healthcare facilities",
-        "sell equipment they",
-        "no longer needed.",
+        "We help hospitals",
+        "and healthcare",
+        "facilities retire",
+        "their surplus and",
+        "in-date equipment,",
+        "making sure it is",
+        "reused, resold or",
+        "recycled responsibly.",
       ],
     } satisfies Lines,
     body: {
       desktop: [
-        "Working with hospitals, clinics and",
-        "manufacturers, we saw how much of it still",
-        "had years of service left. Today we plan,",
-        "buy, service and responsibly retire",
-        "medical equipment, always with patient",
-        "safety, data protection and the",
-        "environment in mind.",
+        "HEAL started with one job: helping",
+        "healthcare facilities sell equipment",
+        "they no longer needed. Working with",
+        "hospitals, clinics and manufacturers, we",
+        "saw how much of it still had years of",
+        "service left. Today we plan, buy, service",
+        "and responsibly retire medical",
+        "equipment, always with patient safety,",
+        "data protection and the environment",
+        "in mind.",
       ],
     } satisfies Lines,
     /** Collage, left to right, with I4 speeds 0.9x, 1.1x, 1.25x. */

@@ -9,7 +9,6 @@ export type ShopCategory = {
 };
 
 export type StoreCard = {
-  index: string;
   name: string;
   title: string;
   body: Lines;
@@ -23,7 +22,7 @@ const storeLabels = { ebay: "Shop on eBay", dotmed: "Shop on DOTmed" };
 
 export const shop = {
   hero: {
-    breadcrumb: { index: "05", label: "Shop" },
+    breadcrumb: { label: "Shop" },
     h1: {
       desktop: ["Tested equipment,", "parts and accessories."],
       mobile: ["Tested", "equipment,", "parts and", "accessories."],
@@ -68,13 +67,14 @@ export const shop = {
     ] satisfies readonly ShopCategory[],
     /** Where a category tile leads while the store URLs are unknown. */
     fallbackHref: "#stock-check",
+    /** Per-category store buttons (client call, 2026-11-28), once URLs exist. */
+    storeLabels: { ebay: "View on eBay", dotmed: "View on DOTmed" },
   },
 
   stores: {
     eyebrow: "Stores",
     cards: [
       {
-        index: "Store 01",
         name: "eBay",
         title: "Shop on eBay",
         body: {
@@ -85,7 +85,6 @@ export const shop = {
         tone: "brand",
       },
       {
-        index: "Store 02",
         name: "DOTmed",
         title: "Shop on DOTmed",
         body: { desktop: ["Equipment listings for hospitals", "and biomed teams."] },

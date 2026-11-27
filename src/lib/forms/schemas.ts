@@ -54,7 +54,7 @@ export const serviceSchema = z.object({
   email,
   phone: optional(40),
   organization: required(fieldNouns.organization),
-  equipmentType: oneOf(serviceForm.fields.equipmentType.options),
+  serviceType: oneOf(serviceForm.fields.serviceType.options),
   makeModel: optional(200),
   issue: required(fieldNouns.issue, 4000),
   urgency: oneOf(serviceForm.fields.urgency.options),

@@ -65,9 +65,15 @@ export const offerForm = {
 
 export const serviceForm = {
   fields: {
-    equipmentType: {
-      label: "Equipment type",
-      options: ["Ventilator", "Ultrasound", "Histology", "Other"],
+    /** Options match the service page titles in content/service.ts (tested). */
+    serviceType: {
+      label: "Service needed",
+      options: [
+        "Professional services",
+        "Biomedical equipment management",
+        "Rural healthcare",
+        "Not sure",
+      ],
     },
     makeModel: { label: "Make and model", placeholder: "As printed on the device label" },
     issue: { label: "What's happening?" },

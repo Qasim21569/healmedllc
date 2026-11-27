@@ -55,7 +55,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: false,
   },
   "05": {
-    src: "/photos/p05.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Cart-based ultrasound system with probes",
     subject: "Ultrasound system",
     width: 1600,
@@ -64,7 +65,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: false,
   },
   "06": {
-    src: "/photos/p06.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Portable patient monitor on a stand",
     subject: "Patient monitor",
     width: 1600,
@@ -73,7 +75,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: false,
   },
   "07": {
-    src: "/photos/p07.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Laboratory microscope",
     subject: "Histology / lab instrument",
     width: 1600,
@@ -90,7 +93,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: true,
   },
   "09": {
-    src: "/photos/p09.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Circuit boards and a multimeter on a test bench",
     subject: "Parts and batteries",
     width: 1600,
@@ -191,7 +195,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: false,
   },
   "20": {
-    src: "/photos/p20.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Cart-based ultrasound system with probes",
     subject: "Ultrasound systems and probes",
     width: 1600,
@@ -209,7 +214,8 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: false,
   },
   "22": {
-    src: "/photos/p22.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Row of laboratory microscopes",
     subject: "Histology and lab",
     width: 1600,
@@ -226,23 +232,24 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     cutout: true,
   },
   "24": {
-    src: null,
-    alt: "Imaging equipment",
-    subject: "Imaging",
-    ...cut,
-    backdrop: "ice",
-    cutout: true,
+    src: "/photos/p24.webp",
+    alt: "CT scanner in a bright imaging suite",
+    subject: "Imaging equipment",
+    ...r45,
+    backdrop: "none",
+    cutout: false,
   },
   "25": {
-    src: null,
-    alt: "Surgical and operating room equipment",
-    subject: "Surgical and OR",
-    ...cut,
-    backdrop: "lilac",
-    cutout: true,
+    src: "/photos/p25.webp",
+    alt: "Surgical instruments laid out on a sterile drape",
+    subject: "In-date surgical supplies",
+    ...r45,
+    backdrop: "none",
+    cutout: false,
   },
   "26": {
-    src: "/photos/p26.webp",
+    // File removed 2026-11-28 (its section was cut in the client changes).
+    src: null,
     alt: "Close-up of a circuit board with components",
     subject: "Parts, batteries, accessories",
     width: 1600,
@@ -381,6 +388,41 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     subject: "Probe or connector under test",
     width: 1600,
     height: 1600,
+    backdrop: "none",
+    cutout: false,
+  },
+  "42": {
+    src: "/photos/p42.webp",
+    alt: "Technician working on a device under a magnifier lamp",
+    subject: "Professional services hero",
+    width: 2400,
+    height: 1029,
+    backdrop: "none",
+    cutout: false,
+  },
+  "43": {
+    src: "/photos/p43.webp",
+    alt: "Anesthesia workstation with its breathing circuit and monitor",
+    subject: "Biomedical equipment management hero",
+    width: 2400,
+    height: 1029,
+    backdrop: "none",
+    cutout: false,
+  },
+  "44": {
+    src: "/photos/p44.webp",
+    alt: "Country road running between open fields",
+    subject: "Rural healthcare hero",
+    width: 2400,
+    height: 1029,
+    backdrop: "none",
+    cutout: false,
+  },
+  "45": {
+    src: "/photos/p45.webp",
+    alt: "Country road running between open fields",
+    subject: "Rural healthcare card",
+    ...r45,
     backdrop: "none",
     cutout: false,
   },

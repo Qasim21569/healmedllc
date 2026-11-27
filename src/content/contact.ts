@@ -3,7 +3,7 @@ import { site } from "./site";
 
 export const contact = {
   hero: {
-    breadcrumb: { index: "06", label: "Contact" },
+    breadcrumb: { label: "Contact" },
     h1: { desktop: ["Let's talk."] } satisfies Lines,
     lead: {
       desktop: ["Tell us what you have, what you need", "or what's broken."],

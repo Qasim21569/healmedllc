@@ -139,9 +139,6 @@ export function MobileMenu({
                   aria-current={active ? "page" : undefined}
                   className="flex min-h-14 items-center gap-4 py-2 transition-opacity active:opacity-60"
                 >
-                  <span aria-hidden="true" className="type-eyebrow w-6 shrink-0 text-muted">
-                    {link.index}
-                  </span>
                   <span className="type-h2 whitespace-nowrap" style={{ fontSize: "var(--t-menu)" }}>
                     {link.label}
                   </span>

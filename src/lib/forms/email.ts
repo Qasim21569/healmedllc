@@ -11,7 +11,7 @@ const labels: Record<string, string> = {
   location: offerForm.fields.location.label,
   items: offerForm.fields.items.label,
   timeline: offerForm.fields.timeline.label,
-  equipmentType: serviceForm.fields.equipmentType.label,
+  serviceType: serviceForm.fields.serviceType.label,
   makeModel: serviceForm.fields.makeModel.label,
   issue: serviceForm.fields.issue.label,
   urgency: serviceForm.fields.urgency.label,

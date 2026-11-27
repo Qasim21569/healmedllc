@@ -13,7 +13,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 import { MaskText } from "./MaskText";
 
-export type Step = { index: string; title: string; body: Lines | null };
+export type Step = { title: string; body: Lines | null };
 
 // Flat line with one heartbeat spike; viewBox units.
 const H_PATH = "M0 40 H430 L448 40 L462 12 L478 58 L492 26 L502 40 H1000";
@@ -21,10 +21,11 @@ const V_PATH = "M10 0 V430 L10 448 L1 462 L19 478 L4 492 L10 502 V1000";
 
 /**
  * PulseLine + Steps (T4). A flat line with one heartbeat spike draws with
- * scroll (`pathLength`), a 6px dot rides the tip, and each step's numeral
- * turns `--brand` as the tip passes it. Not pinned.
+ * scroll (`pathLength`), a 6px dot rides the tip, and each step's marker dot
+ * turns `--brand` as the tip passes it (numerals removed, client call
+ * 2026-11-28). Not pinned.
  * ≥1024: horizontal line, 4 across. 768 to 1023: horizontal, 2x2.
- * Phones: vertical line down the left. Reduced motion: drawn, all numerals lit.
+ * Phones: vertical line down the left. Reduced motion: drawn, all markers lit.
  */
 export function PulseSteps({ steps }: { steps: readonly Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -61,15 +62,14 @@ export function PulseSteps({ steps }: { steps: readonly Step[] }) {
 
         <ol className="grid grid-cols-1 gap-y-12 pl-12 md:mt-10 md:grid-cols-2 md:gap-x-gutter md:pl-0 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.index} className="flex flex-col gap-3">
+            <li key={step.title} className="flex flex-col gap-3">
               <span
+                aria-hidden="true"
                 className={cn(
-                  "type-row transition-colors duration-500 ease-heal",
-                  i < litCount ? "text-brand" : "text-muted/50",
+                  "size-3 rounded-full transition-colors duration-500 ease-heal",
+                  i < litCount ? "bg-brand" : "bg-muted/30",
                 )}
-              >
-                {step.index}
-              </span>
+              />
               <MaskText as="h3" className="type-h3 text-ink" lines={[step.title]} />
               {step.body && (
                 <MaskText

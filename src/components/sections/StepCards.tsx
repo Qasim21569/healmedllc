@@ -4,8 +4,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * Card row used by Planning "How it works" (surface cards with big numerals)
- * and Disposition "Why sell" (outlined cards). Cards Reveal (T2); copy MaskText.
+ * Card row used by Planning "How it works" (surface cards), Disposition "Why
+ * sell" and the service pages (outlined cards). A brand dot marks each card
+ * (numerals removed, client call 2026-11-28); title and body sit at the
+ * bottom. Cards Reveal (T2); copy MaskText.
  */
 export function StepCards({
   items,
@@ -31,12 +33,8 @@ export function StepCards({
             variant === "surface" ? "bg-surface" : "border border-hairline",
           )}
         >
-          {item.index && <span className="type-row text-brand">{item.index}</span>}
-          <MaskText
-            as="h3"
-            className={cn("type-h3 text-ink", item.index && "mt-auto")}
-            lines={[item.title]}
-          />
+          <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+          <MaskText as="h3" className="mt-auto type-h3 text-ink" lines={[item.title]} />
           <MaskText as="p" className="type-body text-body" lines={item.body} delay={0.1} />
         </Reveal>
       ))}

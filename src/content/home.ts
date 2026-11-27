@@ -1,7 +1,6 @@
-import type { Cta, Lines, PhotoId, Point, Tile } from "./types";
+import type { Cta, Lines, Pending, PhotoId, Point, Tile } from "./types";
 
 export type HeroService = {
-  index: string;
   title: string;
   summary: Lines;
   href: string;
@@ -10,8 +9,6 @@ export type HeroService = {
 
 export const home = {
   hero: {
-    eyebrow: "Heal Med LLC · Sacramento, CA",
-    rightLabel: "Planning · Disposition · Service",
     h1: {
       desktop: ["Providing a second", "life to your asset."],
       mobile: ["Providing a", "second life to", "your asset."],
@@ -39,24 +36,21 @@ export const home = {
      */
     services: [
       {
-        index: "01",
         title: "Equipment Planning",
         summary: { desktop: ["Consultation, capital planning", "and asset management."] },
         href: "/equipment-planning",
         photo: "14",
       },
       {
-        index: "02",
         title: "Asset Disposition",
         summary: { desktop: ["We buy surplus and retired", "equipment at a fair value."] },
         href: "/asset-disposition",
         photo: "18",
       },
       {
-        index: "03",
         title: "Service",
         summary: {
-          desktop: ["Repair and maintenance for", "ventilators, ultrasound and histology."],
+          desktop: ["Professional services, equipment", "management and rural healthcare."],
         },
         href: "/service",
         photo: "28",
@@ -88,26 +82,45 @@ export const home = {
     } satisfies Lines,
     points: [
       {
-        index: "01",
         title: "Engineer-led",
         body: { desktop: ["Every device is assessed by", "a biomedical engineer."] },
       },
       {
-        index: "02",
         title: "Fair value",
         body: { desktop: ["Offers based on real condition", "and market price."] },
       },
       {
-        index: "03",
         title: "Data protected",
         body: { desktop: ["Data-bearing devices are wiped", "before they move on."] },
       },
       {
-        index: "04",
         title: "Less waste",
         body: { desktop: ["What cannot be reused is", "recycled responsibly."] },
       },
     ] satisfies readonly Point[],
+    /** Client call, 2026-11-28: the in-date supplies message. */
+    supplies: {
+      eyebrow: "In-date supplies",
+      text: {
+        desktop: [
+          "Hospitals throw away supplies that are",
+          "still in date, from patient monitoring",
+          "to surgical. We buy them and send them",
+          "to facilities in developing countries",
+          "that lack the capital to buy new.",
+        ],
+        mobile: [
+          "Hospitals throw away supplies",
+          "that are still in date, from",
+          "patient monitoring to surgical.",
+          "We buy them and send them to",
+          "facilities in developing",
+          "countries that lack the",
+          "capital to buy new.",
+        ],
+      } satisfies Lines,
+      cta: { label: "Sell your supplies", href: "/asset-disposition#offer" } satisfies Cta,
+    },
   },
 
   whatWeDo: {
@@ -118,7 +131,6 @@ export const home = {
     } satisfies Lines,
     rows: [
       {
-        index: "01",
         title: {
           desktop: ["Equipment Planning"],
           mobile: ["Equipment", "Planning"],
@@ -128,16 +140,14 @@ export const home = {
         photo: "03" as PhotoId,
       },
       {
-        index: "02",
         title: { desktop: ["Asset Disposition"], mobile: ["Asset", "Disposition"] } satisfies Lines,
         chips: ["What we buy", "Fair dollar value", "Get an offer"],
         href: "/asset-disposition",
         photo: "17" as PhotoId,
       },
       {
-        index: "03",
         title: { desktop: ["Service"] } satisfies Lines,
-        chips: ["Ventilators", "Ultrasound", "Histology", "More to come"],
+        chips: ["Professional services", "Equipment management", "Rural healthcare"],
         href: "/service",
         photo: "39" as PhotoId,
       },
@@ -146,22 +156,33 @@ export const home = {
     openLabel: "Open",
   },
 
-  weBuy: {
-    eyebrow: "02 · Asset disposition",
+  /**
+   * HEAL 365 promo (client call, 2026-11-28), in the old "We buy" slot.
+   * HEAL 365 is the separate customer portal project (MASTER-PLAN). Copy says
+   * only that much until Ahmed describes it. `url: null` = the button goes to
+   * Contact; set the portal URL and it links out instead.
+   */
+  heal365: {
+    eyebrow: "Coming soon",
+    wordmark: "HEAL 365",
     h2: {
-      desktop: ["We buy medical equipment,", "and pay a fair value for it."],
-      mobile: ["We buy medical", "equipment, and pay a", "fair value for it."],
+      desktop: ["Your equipment,", "all year round."],
     } satisfies Lines,
-    cta: { label: "Get an offer", href: "/asset-disposition#offer" } satisfies Cta,
-    /** `null` = [confirm], renders nothing. */
-    tiles: [
-      { title: "Ventilators", photo: "04", href: "/asset-disposition#buy" },
-      { title: "Ultrasound systems", photo: "05", href: "/asset-disposition#buy" },
-      { title: "Patient monitors", photo: "06", href: "/asset-disposition#buy" },
-      { title: "Histology and lab", photo: "07", href: "/asset-disposition#buy" },
-      null, // [confirm] Infusion pumps (photo 08)
-      { title: "Parts and batteries", photo: "09", href: "/asset-disposition#buy" },
-    ] satisfies readonly (Tile | null)[],
+    body: {
+      desktop: [
+        "HEAL 365 is our customer portal, coming",
+        "soon. Ask us and we'll let you know",
+        "when it opens.",
+      ],
+      mobile: [
+        "HEAL 365 is our customer portal,",
+        "coming soon. Ask us and we'll let",
+        "you know when it opens.",
+      ],
+    } satisfies Lines,
+    url: null as Pending<string>, // [need] HEAL 365 URL
+    cta: { label: "Ask about HEAL 365", href: "/contact" } satisfies Cta,
+    ctaLive: "Open HEAL 365",
   },
 
   lifecycle: {
@@ -172,22 +193,18 @@ export const home = {
     } satisfies Lines,
     steps: [
       {
-        index: "01",
         title: "Assess",
         body: { desktop: ["You send your list. We review", "it and make a fair offer."] },
       },
       {
-        index: "02",
         title: "Decommission",
         body: { desktop: ["Safe removal, with data-bearing", "devices wiped."] },
       },
       {
-        index: "03",
         title: "Inspect and restore",
         body: { desktop: ["A biomedical engineer tests", "and repairs every device."] },
       },
       {
-        index: "04",
         title: "Second life",
         body: { desktop: ["Redeployed, resold or", "responsibly recycled."] },
       },
@@ -213,17 +230,6 @@ export const home = {
       "Less waste, longer life",
     ],
     cta: { label: "Our story", href: "/about#story" } satisfies Cta,
-  },
-
-  /** Replaces the marquee (Qasim, 2026-11-18): a calm row of equipment cards. */
-  equipment: {
-    eyebrow: "Equipment we know",
-    items: [
-      { title: "Ventilators", photo: "19", href: "/service#equipment" },
-      { title: "Ultrasound", photo: "30", href: "/service#equipment" },
-      { title: "Histology", photo: "22", href: "/service#equipment" },
-      { title: "Patient monitors", photo: "21", href: "/asset-disposition#buy" },
-    ] satisfies readonly Tile[],
   },
 
   shop: {

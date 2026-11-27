@@ -59,6 +59,10 @@ export type PhotoId =
   | "39"
   | "40"
   | "41"
+  | "42"
+  | "43"
+  | "44"
+  | "45"
   | "map";
 
 export type PhotoBackdrop = "ice" | "lilac" | "violet" | "none";
@@ -80,7 +84,6 @@ export type PhotoEntry = {
 
 /** A titled item with a short body, e.g. statement points, steps, cards. */
 export type Point = {
-  index?: string;
   title: string;
   body: Lines;
 };
@@ -92,7 +95,8 @@ export type Tile = {
 };
 
 export type PageHeroContent = {
-  breadcrumb: { index: string; label: string };
+  /** `parent`: a middle crumb (Home / Service / Rural healthcare). */
+  breadcrumb: { label: string; parent?: { label: string; href: string } };
   h1: Lines;
   lead?: Lines;
   ctas?: readonly Cta[];

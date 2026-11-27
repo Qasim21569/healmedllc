@@ -1,5 +1,6 @@
 import { disposition } from "@/content/disposition";
 import { Section } from "@/components/layout/Section";
+import { BrandMarquee } from "@/components/sections/BrandMarquee";
 import { FormSection } from "@/components/sections/FormSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -18,11 +19,10 @@ export const metadata = pageMetadata("/asset-disposition");
 
 /**
  * Asset Disposition. No signature.
- * Rhythm: brand → light → tint → dark → surface → light → (brand footer).
+ * Rhythm: brand → light → surface (brands) → tint → dark → surface → light → (brand footer).
  */
 export default function Page() {
   const { whatWeBuy, howItWorks, whySell, offer, faq } = disposition;
-  const tiles = whatWeBuy.tiles.filter(present);
   const cards = whySell.cards.filter(present);
   const faqItems = faq.items.filter((item) => item.answer !== null);
 
@@ -42,18 +42,20 @@ export default function Page() {
             {whatWeBuy.noteCta.label}
           </Button>
         </div>
-        <ul className="mt-[calc(var(--s-section-gap)*0.4)] grid grid-cols-2 gap-x-gutter gap-y-12 md:grid-cols-3 lg:grid-cols-4">
-          {tiles.map((tile, i) => (
+        <ul className="mt-[calc(var(--s-section-gap)*0.4)] grid grid-cols-2 gap-x-gutter gap-y-12 lg:grid-cols-4">
+          {whatWeBuy.tiles.map((tile, i) => (
             <li key={tile.title}>
               <BreakoutTile
                 {...tile}
-                sizes="(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 45vw"
+                sizes="(min-width: 1024px) 23vw, 45vw"
                 delay={(i % 4) * 0.08}
               />
             </li>
           ))}
         </ul>
       </Section>
+
+      <BrandMarquee surface />
 
       <Section theme="light" tint labelledBy="process-title">
         <SectionHead eyebrow={howItWorks.eyebrow} title={howItWorks.h2} id="process-title" />

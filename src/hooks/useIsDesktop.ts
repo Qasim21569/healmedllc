@@ -2,7 +2,7 @@
 
 import { useMediaQuery } from "./useMediaQuery";
 
-/** Query that turns on the signatures (I1, I2, I6), I7 and full I8 drift. */
+/** Query that turns on the I6 signature and the I7 hover-follow image. */
 export const DESKTOP_MOTION_QUERY =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 

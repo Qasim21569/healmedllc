@@ -5,13 +5,20 @@ import type { Cta, Lines, Pending } from "./types";
  * `null` = waiting on Ahmed (OPEN-QUESTIONS.md). Null values render nothing.
  */
 
+/**
+ * Public store URLs. The links supplied on 2026-11-28
+ * (ebay.com/sh/lst/active, dotmed.com/users/my/listings.html) are the seller
+ * dashboards, which only open for someone signed in to HEAL's account, so
+ * they are not used. Set the public store pages here (e.g.
+ * https://www.ebay.com/str/<store-name>) and every store button appears.
+ */
 const stores: { ebay: Pending<string>; dotmed: Pending<string> } = {
-  ebay: null, // [need] eBay store URL
-  dotmed: null, // [need] DOTmed listings URL
+  ebay: null, // [need] public eBay store URL
+  dotmed: null, // [need] public DOTmed listings URL
 };
 
 const social: { linkedin: Pending<string>; instagram: Pending<string> } = {
-  linkedin: null, // [need] LinkedIn URL
+  linkedin: null, // [need] HEAL's LinkedIn company page URL (client call, 2026-11-28)
   instagram: null, // [need] Instagram URL
 };
 
@@ -45,13 +52,30 @@ export const site = {
   stores,
   social,
 
+  /** Brand marquee (client call, 2026-11-28): makes we buy. Names only, no logo artwork. */
+  brands: {
+    label: "Brands we buy",
+    items: [
+      "Philips",
+      "GE HealthCare",
+      "Mindray",
+      "Dräger",
+      "Siemens Healthineers",
+      "Alcon",
+      "Masimo",
+      "Stryker",
+      "Olympus",
+      "Karl Storz",
+    ],
+  },
+
   nav: [
-    { index: "01", label: "Equipment Planning", href: "/equipment-planning" },
-    { index: "02", label: "Asset Disposition", href: "/asset-disposition" },
-    { index: "03", label: "Service", href: "/service" },
-    { index: "04", label: "About", href: "/about" },
-    { index: "05", label: "Shop", href: "/shop" },
-    { index: "06", label: "Contact", href: "/contact" },
+    { label: "Equipment Planning", href: "/equipment-planning" },
+    { label: "Asset Disposition", href: "/asset-disposition" },
+    { label: "Service", href: "/service" },
+    { label: "About", href: "/about" },
+    { label: "Shop", href: "/shop" },
+    { label: "Contact", href: "/contact" },
   ],
 
   headerCta: { label: "Sell equipment", href: "/asset-disposition#offer" } satisfies Cta,

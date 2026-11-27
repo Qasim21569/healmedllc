@@ -32,10 +32,13 @@ const control =
 export function HealForm({
   kind,
   layout = "card",
+  defaults,
   className,
 }: {
   kind: FormKind;
   layout?: "card" | "inline";
+  /** Pre-filled values, e.g. the service type on a service page. */
+  defaults?: Record<string, string>;
   className?: string;
 }) {
   const config = formConfigs[kind];
@@ -53,6 +56,7 @@ export function HealForm({
   } = useForm<FieldValues>({
     resolver: zodResolver(schemas[kind]) as unknown as Resolver<FieldValues>,
     mode: "onTouched",
+    defaultValues: defaults,
   });
 
   const onSubmit = async (values: FieldValues) => {
@@ -251,7 +255,6 @@ function Field({
         <div className="relative">
           <select
             id={id}
-            defaultValue=""
             className={cn(control, "min-h-12 appearance-none pr-10")}
             {...aria}
             {...register(field.name)}
