@@ -15,11 +15,13 @@ const gap = "gap-[calc(72*var(--multiplier))]";
 const fade = "[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]";
 
 /**
- * One brand: the supplied SVG as a CSS mask filled with currentColor, so
- * every logo prints in one colour (--muted). The artwork is never redrawn.
- * No file: the brand name as text at the same height.
+ * One brand: the supplied file (SVG or PNG) as a plain <img>, greyed with
+ * `grayscale(1)` at 0.55 opacity so every logo reads as one muted tone. A
+ * CSS mask would erase white details (Masimo, Olympus), so the artwork is
+ * shown as drawn. Decorative here: the sr-only list names each brand. No
+ * file: the brand name as text at the same height.
  */
-function Mark({ brand }: { brand: BrandLogo }) {
+function Mark({ brand, inGrid = false }: { brand: BrandLogo; inGrid?: boolean }) {
   if (!brand.logo || !brand.aspect) {
     return (
       <span className={cn("flex shrink-0 items-center type-h3 text-muted", height)}>
@@ -27,12 +29,22 @@ function Mark({ brand }: { brand: BrandLogo }) {
       </span>
     );
   }
-  // Static shorthand (never animated): fit the whole artwork, centred.
-  const mask = `url("${brand.logo}") center / contain no-repeat`;
   return (
-    <span
-      className={cn("block shrink-0 bg-current text-muted", height)}
-      style={{ aspectRatio: brand.aspect, mask, WebkitMask: mask }}
+    // Plain <img>: small static logos, sized from their own aspect; next/image adds nothing here.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={brand.logo}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className={cn(
+        "block w-auto shrink-0 opacity-55 grayscale",
+        // In the still grid a wide logo may shrink to its cell; contain keeps its shape.
+        inGrid ? "max-w-full object-contain object-left" : "max-w-none",
+        height,
+      )}
+      style={{ aspectRatio: brand.aspect }}
     />
   );
 }
@@ -89,7 +101,7 @@ export function BrandStrip({
           className="mt-[calc(var(--s-section-gap)*0.3)] grid grid-cols-3 items-center justify-items-start gap-x-gutter gap-y-8 px-margin-edge md:grid-cols-5"
         >
           {brands.map((brand) => (
-            <Mark key={brand.name} brand={brand} />
+            <Mark key={brand.name} brand={brand} inGrid />
           ))}
         </div>
       ) : (

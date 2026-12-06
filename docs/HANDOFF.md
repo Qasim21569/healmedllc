@@ -93,6 +93,8 @@ Batch 3. Spec: `docs/CHANGES-BATCH-3.md` (final, copy approved word for word). C
 - **Photos:** new Unsplash slots 46 to 51 (Work we do: ultrasound console, wall monitor set-up, equipment on a cart in a corridor, bench testing, pallets at a loading bay, technician at an anesthesia machine). Rural 44 (technician at a bedside monitor, 21:9) and 45 (small patient room, 4:5) replace the country road. Credits in `docs/PHOTO-CREDITS.md`.
 - **New shared pieces:** `FaqSection` (accordion + FAQPage), `JsonLd`, `StepCards` `columns` prop and optional body/link, `PageHero` `visual` prop, `FormSection` `hidden` / `tint` / `after`, `HealForm` `hidden`.
 
+**Follow-up, 2026-12-06 (logos in):** Qasim added the ten official logo files to `public/brand/` as `heal-brand-<name>.svg` (Mindray is `heal-brand-mindray.png`); `site.brands` points there (not `public/brands/` as the spec said). The strip now renders each as a plain `<img>` with `grayscale(1)` and opacity 0.55 instead of a CSS mask, because a mask erased the white details in Masimo and Olympus. `imageAspect()` (`src/lib/public-files.ts`) reads the SVG root viewBox or the PNG IHDR header. SVGs went through `npx svgo@4` with metadata-only plugins (doctype, XML declaration, comments, metadata, editor data, title, desc, unused defs and namespaces, empty attributes); path data, numbers and transforms were compared before and after and are unchanged (Masimo: whitespace inside two `d` attributes collapsed). Dräger and Philips had width/height but no viewBox, so they could not scale inside an `<img>`: each got `viewBox="0 0 <width> <height>"` (the same coordinate space, artwork unchanged). **Needs Qasim's eyes:** the strip on Home and Disposition, each logo's visual weight at 36 × multiplier height (wide marks like Philips and Olympus read larger than compact ones), and the reduced-motion grid.
+
 **Decisions and small deviations (Claude)**
 - JSON-LD `areaServed` follows §10.2 (`Country: United States`) rather than the `serviceArea` string in §1.2; the string is used on the Contact page.
 - Spec descriptions over 160 characters were trimmed lightly: Home (drops ", California" and "the"), Disposition (drops "surplus"), Service ("across the US" → "nationwide"), About ("healthcare facilities" → "clinics"). A test now enforces < 160.
@@ -107,7 +109,7 @@ Batch 3. Spec: `docs/CHANGES-BATCH-3.md` (final, copy approved word for word). C
 **Verification:** `npx tsc --noEmit` clean · `npx eslint src tests` clean · `npx next build` green, 20 routes · `npx vitest run` 36 tests green · SSR greps: `/heal365` hero, FAQ and WebApplication; "We recover the value of hospital assets" in `/asset-disposition`; `heal365.healmedllc.com/sign-in` in the header HTML; Service + BreadcrumbList + FAQPage on service routes; no "HEAL 365" in `.next/server`.
 
 **Waiting on the client / Qasim (fall back or render nothing until set)**
-- **Logo SVGs** in `public/brands/` (Qasim): `philips.svg`, `ge-healthcare.svg`, `mindray.svg`, `drager.svg`, `siemens-healthineers.svg`, `alcon.svg`, `masimo.svg`, `stryker.svg`, `olympus.svg`, `karl-storz.svg`. Official files only; run each through `npx svgo` (dev only) without changing shapes. Names show as text until then.
+- ~~Logo SVGs~~ Done 2026-12-06 (see the follow-up above).
 - **Heal365 screenshots** in `public/heal365/`: `overview.webp` (2400×1350, hero) and `device.webp` (Home band). Photo 27 / text-only until then.
 - **LinkedIn company page URL** (none exists yet) → `site.social.linkedin`.
 - **Legal review** of privacy and terms.

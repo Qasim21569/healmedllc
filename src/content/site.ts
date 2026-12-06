@@ -71,23 +71,23 @@ export const site = {
   } satisfies Lines,
 
   /**
-   * Brand logo strip (batch 3). Qasim adds the official files to
-   * /public/brands/; nothing is drawn or traced here. A brand whose file is
-   * missing shows its name as text, so the build never breaks.
+   * Brand logo strip. Official files Qasim supplied in /public/brand/
+   * (2026-12-06; Mindray is a PNG). Nothing is drawn or traced here. A brand
+   * whose file is missing shows its name as text, so the build never breaks.
    */
   brands: {
     label: "Brands we buy",
     items: [
-      { name: "Philips", logo: "/brands/philips.svg" },
-      { name: "GE HealthCare", logo: "/brands/ge-healthcare.svg" },
-      { name: "Mindray", logo: "/brands/mindray.svg" },
-      { name: "Dräger", logo: "/brands/drager.svg" },
-      { name: "Siemens Healthineers", logo: "/brands/siemens-healthineers.svg" },
-      { name: "Alcon", logo: "/brands/alcon.svg" },
-      { name: "Masimo", logo: "/brands/masimo.svg" },
-      { name: "Stryker", logo: "/brands/stryker.svg" },
-      { name: "Olympus", logo: "/brands/olympus.svg" },
-      { name: "Karl Storz", logo: "/brands/karl-storz.svg" },
+      { name: "Philips", logo: "/brand/heal-brand-philips.svg" },
+      { name: "GE HealthCare", logo: "/brand/heal-brand-ge-healthcare.svg" },
+      { name: "Mindray", logo: "/brand/heal-brand-mindray.png" },
+      { name: "Dräger", logo: "/brand/heal-brand-drager.svg" },
+      { name: "Siemens Healthineers", logo: "/brand/heal-brand-siemens-healthineers.svg" },
+      { name: "Alcon", logo: "/brand/heal-brand-alcon.svg" },
+      { name: "Masimo", logo: "/brand/heal-brand-masimo.svg" },
+      { name: "Stryker", logo: "/brand/heal-brand-stryker.svg" },
+      { name: "Olympus", logo: "/brand/heal-brand-olympus.svg" },
+      { name: "Karl Storz", logo: "/brand/heal-brand-karl-storz.svg" },
     ],
   },
 
