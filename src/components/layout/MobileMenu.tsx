@@ -122,7 +122,7 @@ export function MobileMenu({
             closed: { transition: { staggerChildren: d(0.02), staggerDirection: -1 } },
           }}
         >
-          {site.nav.map((link) => {
+          {[...site.nav, site.menuExtra].map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <motion.li
@@ -172,6 +172,15 @@ export function MobileMenu({
           <a href={site.contact.emailHref} className="inline-flex min-h-11 items-center gap-2">
             <Icon name="mail" />
             {site.contact.email}
+          </a>
+          <a
+            href={site.signIn.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2"
+          >
+            {site.signIn.label}
+            <Icon name="arrow-up-right" />
           </a>
         </div>
         <Button href={site.headerCta.href} block className="w-full">

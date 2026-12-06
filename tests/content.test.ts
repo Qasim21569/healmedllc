@@ -119,16 +119,13 @@ describe("photos", () => {
 
 describe("pending values", () => {
   it("keeps [confirm] / [need] values null", () => {
-    expect(site.stores.ebay).toBeNull();
-    expect(site.stores.dotmed).toBeNull();
     expect(site.social.linkedin).toBeNull();
     expect(site.contact.hours).toBeNull();
-    expect(home.heal365.url).toBeNull();
     expect(about.team.people[0]?.role).toBeNull();
   });
 
-  it("shows no store buttons while store URLs are null", () => {
-    expect(shop.hero.ctas).toEqual([]);
+  it("shows both store buttons now the store URLs are set (batch 3)", () => {
+    expect(shop.hero.ctas.map((c) => c.href)).toEqual([site.stores.ebay, site.stores.dotmed]);
   });
 });
 

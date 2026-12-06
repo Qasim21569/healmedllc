@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Lines, PhotoId } from "@/content/types";
 import { Section } from "@/components/layout/Section";
 import { HealForm } from "@/components/forms/HealForm";
@@ -10,7 +11,7 @@ import type { FormKind } from "@/lib/forms/schemas";
 /**
  * Light (surface) form section: eyebrow, h2, lead (and an optional 4:3 photo)
  * on the left, the form card on the right from 1024px; stacked below that.
- * Used by Offer (#offer) and Service request (#request).
+ * Used by Offer (#offer), Service request (#request) and Heal365 access (#access).
  */
 export function FormSection({
   id,
@@ -20,6 +21,9 @@ export function FormSection({
   lead,
   photo,
   defaults,
+  hidden,
+  tint = false,
+  after,
 }: {
   id: string;
   kind: FormKind;
@@ -28,9 +32,14 @@ export function FormSection({
   lead: Lines;
   photo?: PhotoId;
   defaults?: Record<string, string>;
+  hidden?: Record<string, string>;
+  /** The page's tint band instead of the surface step. */
+  tint?: boolean;
+  /** Rendered under the form card (e.g. a sign-in link). */
+  after?: ReactNode;
 }) {
   return (
-    <Section theme="light" surface id={id} labelledBy={`${id}-title`}>
+    <Section theme="light" surface={!tint} tint={tint} id={id} labelledBy={`${id}-title`}>
       <div className="grid grid-cols-1 gap-x-gutter gap-y-10 lg:grid-cols-[1fr_1.375fr]">
         <div className="flex flex-col gap-6">
           <Eyebrow>{eyebrow}</Eyebrow>
@@ -42,7 +51,10 @@ export function FormSection({
             </RevealImage>
           )}
         </div>
-        <HealForm kind={kind} defaults={defaults} />
+        <div className="flex flex-col gap-5">
+          <HealForm kind={kind} defaults={defaults} hidden={hidden} />
+          {after}
+        </div>
       </div>
     </Section>
   );

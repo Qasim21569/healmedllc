@@ -11,6 +11,7 @@ export type RouteKey =
   | "/service/professional-services"
   | "/service/biomedical-equipment-management"
   | "/service/rural-healthcare"
+  | "/heal365"
   | "/about"
   | "/shop"
   | "/contact"
@@ -28,50 +29,55 @@ export const seoTemplate = "%s | Heal Med LLC";
 
 export const seo: Record<RouteKey, RouteSeo> = {
   "/": {
-    title: "HEAL · Providing a second life to your asset",
+    title: "HEAL · Medical Equipment Disposition, Service and Planning",
     absolute: true,
     description:
-      "We plan, buy, service and responsibly retire hospital equipment, from Sacramento, California, for facilities nationwide. Engineer-led, fair value, data protected.",
+      "We buy, service and responsibly retire hospital equipment and in-date supplies nationwide, from Sacramento. Engineer-led, fair value, every device on record.",
   },
   "/equipment-planning": {
-    title: "Medical Equipment Planning & Capital Planning",
+    title: "Medical Equipment Planning and Capital Planning",
     description:
       "Consultation, capital planning and asset management for hospitals and clinics, led by a biomedical engineer.",
   },
   "/asset-disposition": {
-    title: "Sell Used Medical Equipment · Hospital Asset Disposition",
+    title: "Sell Used Medical Equipment and In-Date Supplies",
     description:
-      "Get a fair offer for surplus and retired medical equipment. Engineer-assessed value, decommissioning and responsible resale.",
+      "We recover the value of hospital assets. Fair offers for medical and imaging equipment and in-date supplies, with removal, data wiping and paperwork handled.",
   },
   "/service": {
     title: "Biomedical Equipment Service, Nationwide",
     description:
-      "Professional services, biomedical equipment management and budget-friendly rural healthcare service for facilities across the US.",
+      "Installation, repair, preventive maintenance, calibration and technicians on demand for hospitals and clinics nationwide, plus budget-friendly rural service.",
   },
   "/service/professional-services": {
-    title: "Medical Equipment Installation & Technicians on Demand",
+    title: "Medical Equipment Installation, Relocation and Technicians on Demand",
     description:
-      "Installation, de-installation and biomedical technicians on demand for hospitals and clinics nationwide.",
+      "Installation, de-installation and relocation of medical equipment, plus biomedical technicians for short-term cover and projects, nationwide.",
   },
   "/service/biomedical-equipment-management": {
-    title: "Biomedical Equipment Management, Repair & Calibration",
+    title: "Biomedical Equipment Repair, Preventive Maintenance and Calibration",
     description:
-      "Service, repair, preventive maintenance and calibration for ventilators and other clinical equipment, nationwide.",
+      "Repair, preventive maintenance, calibration and safety testing for ventilators, monitors and clinical equipment, with records for every job. Nationwide.",
   },
   "/service/rural-healthcare": {
-    title: "Budget-Friendly Equipment Service for Rural Healthcare",
+    title: "Affordable Biomedical Service for Rural Hospitals and Clinics",
     description:
-      "Affordable biomedical service, maintenance and refurbished equipment for rural hospitals and clinics on a tight budget.",
+      "Budget-friendly equipment repair, maintenance and refurbished equipment for critical access hospitals and rural clinics. Free first conversation.",
+  },
+  "/heal365": {
+    title: "Heal365 · Hospital Equipment Disposition Portal",
+    description:
+      "Heal365 is HEAL's client portal: track every device from pickup to its next home, with custody records, certificates of data sanitization and pickup manifests.",
   },
   "/about": {
     title: "About HEAL",
     description:
-      "HEAL plans, buys, services and responsibly retires medical equipment for hospitals, clinics and labs.",
+      "We help hospitals and clinics retire surplus and in-date equipment, making sure it is reused, resold or recycled responsibly. Run by a biomedical engineer.",
   },
   "/shop": {
-    title: "Medical Equipment Parts, Cables & Batteries",
+    title: "Used Medical Equipment Parts, Cables and Batteries",
     description:
-      "Tested equipment, cables, parts and batteries. Full inventory on our eBay and DOTmed stores.",
+      "Tested medical equipment parts, cables and batteries from HEAL. Browse our eBay and DOTmed listings or ask us to check stock.",
   },
   "/contact": {
     title: "Contact",

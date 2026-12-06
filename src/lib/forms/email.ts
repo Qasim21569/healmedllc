@@ -9,6 +9,7 @@ const labels: Record<string, string> = {
   phone: commonFields.phone.label,
   organization: commonFields.organization.label,
   location: offerForm.fields.location.label,
+  category: offerForm.fields.category.label,
   items: offerForm.fields.items.label,
   timeline: offerForm.fields.timeline.label,
   serviceType: serviceForm.fields.serviceType.label,
@@ -16,6 +17,7 @@ const labels: Record<string, string> = {
   issue: serviceForm.fields.issue.label,
   urgency: serviceForm.fields.urgency.label,
   message: contactForm.fields.message.label,
+  topic: contactForm.fields.topic.label,
   files: offerForm.fields.files.label,
 };
 
@@ -32,7 +34,12 @@ const escapeHtml = (s: string) =>
 /** Subject line, e.g. "[HEAL website] Offer request · St Mary's Hospital". */
 export function emailSubject<K extends FormKind>(kind: K, data: FormValues<K>): string {
   const d = data as Record<string, unknown>;
-  const title = kind === "contact" && d.intent ? String(d.intent) : subjects[kind];
+  const title =
+    kind === "contact" && d.topic === "heal365"
+      ? contactForm.topics.heal365
+      : kind === "contact" && d.intent
+        ? String(d.intent)
+        : subjects[kind];
   const who = String(d.organization || d.name || d.email || "").trim();
   return `[HEAL website] ${title}${who ? ` · ${who}` : ""}`.slice(0, 200);
 }

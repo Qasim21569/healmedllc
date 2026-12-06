@@ -11,8 +11,9 @@ const year = new Date().getFullYear();
 
 /**
  * Footer (PLAYBOOK §6). Brand. CTA row over a hairline; brand line, address and
- * three link columns; legal row; giant HEAL cropped by the bottom edge (T8).
- * Columns: stacked on phones, 2x2 from 768, 4 across from 1024.
+ * four link columns; legal row and the "nationwide" line; giant HEAL cropped
+ * by the bottom edge (T8). Columns: stacked on phones, 3 across from 768,
+ * 5 across from 1024.
  */
 export function Footer() {
   const { footer, contact, social } = site;
@@ -42,7 +43,7 @@ export function Footer() {
         </Reveal>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-gutter gap-y-10 py-[calc(var(--s-section-gap)*0.5)] md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-gutter gap-y-10 py-[calc(var(--s-section-gap)*0.5)] md:grid-cols-3 lg:grid-cols-5">
         <div className="flex flex-col gap-4">
           <p className="type-lead text-ink">{site.brandLine}</p>
           <address className="flex flex-col gap-1 not-italic type-small text-body">
@@ -92,6 +93,8 @@ export function Footer() {
           ))}
         </ul>
       </div>
+
+      <p className="pb-6 type-small text-muted">{footer.serving}</p>
 
       {/* Cropped by the bottom edge: the frame is shorter than the letters. */}
       <div className="h-[0.62em] type-mega overflow-hidden text-ink select-none">

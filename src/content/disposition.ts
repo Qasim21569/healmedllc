@@ -1,25 +1,25 @@
-import type { Lines, PageHeroContent, Pending, PhotoId, Point, Tile } from "./types";
-
-export type FaqItem = { question: string; answer: Pending<Lines> };
+import type { FaqItem, Lines, PageHeroContent, Pending, PhotoId, Point, Tile } from "./types";
 
 export const disposition = {
   hero: {
     breadcrumb: { label: "Asset Disposition" },
     h1: {
-      desktop: ["We buy medical", "equipment."],
-      mobile: ["We buy", "medical", "equipment."],
+      desktop: ["We recover the value", "of hospital assets."],
+      mobile: ["We recover", "the value of", "hospital assets."],
     },
     lead: {
       desktop: [
-        "Closing, upgrading or clearing space? Get a",
-        "fair offer for surplus equipment and",
-        "in-date supplies. We handle the rest.",
+        "We buy surplus and retired medical",
+        "equipment, imaging systems and in-date",
+        "supplies, at a fair value. We handle the",
+        "removal and the paperwork.",
       ],
       mobile: [
-        "Closing, upgrading or clearing",
-        "space? Get a fair offer for surplus",
-        "equipment and in-date supplies,",
-        "and let us handle the rest.",
+        "We buy surplus and retired",
+        "medical equipment, imaging",
+        "systems and in-date supplies, at",
+        "a fair value. We handle the",
+        "removal and the paperwork.",
       ],
     },
     ctas: [
@@ -38,13 +38,86 @@ export const disposition = {
     } satisfies Lines,
     note: { desktop: ["Don't see your equipment?", "Send us the list anyway."] } satisfies Lines,
     noteCta: { label: "Send your list", href: "#offer" },
-    /** Client call, 2026-11-28: four categories replace the equipment list. */
+    /**
+     * Client call, 2026-11-28: four categories replace the equipment list.
+     * Batch 3: a one-line caption and an anchor id per tile.
+     */
     tiles: [
-      { title: "Medical equipment", photo: "04", href: "#offer" },
-      { title: "Imaging equipment", photo: "24", href: "#offer" },
-      { title: "In-date patient monitoring supplies", photo: "21", href: "#offer" },
-      { title: "In-date surgical supplies", photo: "25", href: "#offer" },
-    ] satisfies readonly Tile[],
+      {
+        id: "equipment",
+        title: "Medical equipment",
+        caption: { desktop: ["Surplus and retired clinical equipment,", "working or not."] },
+        photo: "04",
+        href: "#offer",
+      },
+      {
+        id: "imaging",
+        title: "Imaging equipment",
+        caption: {
+          desktop: ["Imaging systems and their parts, from", "single units to full rooms."],
+        },
+        photo: "24",
+        href: "#offer",
+      },
+      {
+        id: "monitoring-supplies",
+        title: "In-date patient monitoring supplies",
+        caption: { desktop: ["Unopened supplies that are still", "in date."] },
+        photo: "21",
+        href: "#offer",
+      },
+      {
+        id: "surgical-supplies",
+        title: "In-date surgical supplies",
+        caption: { desktop: ["Unopened surgical supplies that are", "still in date."] },
+        photo: "25",
+        href: "#offer",
+      },
+    ] satisfies readonly (Tile & { id: string; caption: Lines })[],
+  },
+
+  /** Batch 3 (§5): why HEAL buys in-date supplies, and what qualifies. */
+  supplies: {
+    id: "supplies",
+    eyebrow: "In-date supplies",
+    h2: {
+      desktop: ["Good supplies shouldn't end", "up in the trash."],
+      mobile: ["Good supplies", "shouldn't end up", "in the trash."],
+    } satisfies Lines,
+    body: {
+      desktop: [
+        "Many hospitals throw away supplies that are",
+        "still in date, from patient monitoring to",
+        "surgical. We buy them, and send them to",
+        "facilities in developing countries that",
+        "lack the capital to buy new. Your surplus is",
+        "put to use, and you recover part of what",
+        "it cost.",
+      ],
+      mobile: [
+        "Many hospitals throw away",
+        "supplies that are still in date,",
+        "from patient monitoring to",
+        "surgical. We buy them, and send",
+        "them to facilities in developing",
+        "countries that lack the capital to",
+        "buy new. Your surplus is put to",
+        "use, and you recover part of",
+        "what it cost.",
+      ],
+    } satisfies Lines,
+    listLabel: "What we look for",
+    list: [
+      "Unopened, in original packaging",
+      "At least 12 months before expiry",
+      "Patient monitoring and surgical supplies",
+      "Stored clean and dry, as the label says",
+    ],
+    note: {
+      desktop: ["Shorter dates? Send us the list anyway and", "we'll tell you what we can do."],
+    } satisfies Lines,
+    cta: { label: "Sell your supplies", href: "#offer" },
+    photo: "25" as PhotoId,
   },
 
   howItWorks: {
@@ -93,9 +166,17 @@ export const disposition = {
         title: "Responsible by default",
         body: { desktop: ["What cannot be reused is", "recycled responsibly."] },
       },
-      // [confirm documents] "Paperwork for your records · Documentation of
-      // what left your facility." Hidden until the documents are confirmed.
-      null,
+      {
+        title: "Every device on the record",
+        body: {
+          desktop: [
+            "Track pickups, custody and certificates",
+            "for each device in Heal365, our client",
+            "portal, included when you work with us.",
+          ],
+        },
+        link: { label: "About Heal365", href: "/heal365" },
+      },
     ] satisfies readonly (Point | null)[],
   },
 
@@ -118,6 +199,7 @@ export const disposition = {
   },
 
   faq: {
+    id: "disposition-faq",
     eyebrow: "FAQ",
     h2: { desktop: ["Questions sellers ask."] } satisfies Lines,
     /**
@@ -166,6 +248,34 @@ export const disposition = {
             "Tell us where your equipment is.",
           ],
         },
+      },
+      {
+        question: "Do you buy in-date medical supplies?",
+        answer: {
+          desktop: [
+            "Yes. We buy unopened patient monitoring",
+            "and surgical supplies with at least 12",
+            "months before expiry. Shorter dates, send",
+            "us the list anyway.",
+          ],
+        },
+      },
+      {
+        question: "Do you buy imaging equipment?",
+        answer: {
+          desktop: ["Yes, from single units to full rooms.", "Send us the make, model and age."],
+        },
+      },
+      {
+        question: "Can we track our equipment after you collect it?",
+        answer: {
+          desktop: [
+            "Yes. Hospitals that work with us follow",
+            "each device in Heal365, our client portal,",
+            "including its certificates.",
+          ],
+        },
+        link: { label: "About Heal365", href: "/heal365" },
       },
       {
         question: "What do I need to send to get an offer?",

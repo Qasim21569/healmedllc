@@ -1,4 +1,5 @@
-import type { Cta, Lines, Pending, PhotoId, Point, Tile } from "./types";
+import type { Cta, Lines, PhotoId, Point, Tile } from "./types";
+import { site } from "./site";
 
 export type HeroService = {
   title: string;
@@ -98,28 +99,28 @@ export const home = {
         body: { desktop: ["What cannot be reused is", "recycled responsibly."] },
       },
     ] satisfies readonly Point[],
-    /** Client call, 2026-11-28: the in-date supplies message. */
+    /** In-date supplies (batch 3: Ahmed's wording, CTA to the Disposition section). */
     supplies: {
       eyebrow: "In-date supplies",
       text: {
         desktop: [
-          "Hospitals throw away supplies that are",
-          "still in date, from patient monitoring",
-          "to surgical. We buy them and send them",
-          "to facilities in developing countries",
-          "that lack the capital to buy new.",
+          "Many hospitals throw away supplies that are",
+          "still in date, from patient monitoring to",
+          "surgical. We buy them and send them to",
+          "facilities in developing countries that",
+          "lack the capital to buy new.",
         ],
         mobile: [
-          "Hospitals throw away supplies",
-          "that are still in date, from",
-          "patient monitoring to surgical.",
-          "We buy them and send them to",
-          "facilities in developing",
-          "countries that lack the",
-          "capital to buy new.",
+          "Many hospitals throw away",
+          "supplies that are still in date,",
+          "from patient monitoring to",
+          "surgical. We buy them and send",
+          "them to facilities in developing",
+          "countries that lack the capital",
+          "to buy new.",
         ],
       } satisfies Lines,
-      cta: { label: "Sell your supplies", href: "/asset-disposition#offer" } satisfies Cta,
+      cta: { label: "Sell your supplies", href: "/asset-disposition#supplies" } satisfies Cta,
     },
   },
 
@@ -157,32 +158,31 @@ export const home = {
   },
 
   /**
-   * HEAL 365 promo (client call, 2026-11-28), in the old "We buy" slot.
-   * HEAL 365 is the separate customer portal project (MASTER-PLAN). Copy says
-   * only that much until Ahmed describes it. `url: null` = the button goes to
-   * Contact; set the portal URL and it links out instead.
+   * Heal365 band (batch 3, 2026-12-06), in the old "We buy" slot. Shows the
+   * device screenshot on the right once /public/heal365/device.webp exists.
    */
   heal365: {
-    eyebrow: "Coming soon",
-    wordmark: "HEAL 365",
-    h2: {
-      desktop: ["Your equipment,", "all year round."],
-    } satisfies Lines,
+    eyebrow: "Client portal",
+    wordmark: "Heal365",
+    h2: { desktop: ["Every device,", "on the record."] } satisfies Lines,
     body: {
       desktop: [
-        "HEAL 365 is our customer portal, coming",
-        "soon. Ask us and we'll let you know",
-        "when it opens.",
+        "Every hospital we work with gets Heal365,",
+        "included. Track each device: where it is,",
+        "who holds it, and the certificates that",
+        "prove it.",
       ],
       mobile: [
-        "HEAL 365 is our customer portal,",
-        "coming soon. Ask us and we'll let",
-        "you know when it opens.",
+        "Every hospital we work with gets",
+        "Heal365, included. Track each",
+        "device: where it is, who holds it,",
+        "and the certificates that prove it.",
       ],
     } satisfies Lines,
-    url: null as Pending<string>, // [need] HEAL 365 URL
-    cta: { label: "Ask about HEAL 365", href: "/contact" } satisfies Cta,
-    ctaLive: "Open HEAL 365",
+    ctas: [
+      { label: "See how Heal365 works", href: "/heal365" },
+      { label: "Client sign in", href: site.heal365.signInUrl, external: true },
+    ] satisfies readonly Cta[],
   },
 
   lifecycle: {

@@ -45,8 +45,13 @@ export const commonFields = {
 export const offerForm = {
   fields: {
     location: { label: "Facility location", placeholder: "City, state" },
-    items: {
+    /** Batch 3 (§5): category select; the free-text list keeps the detail. */
+    category: {
       label: "What are you selling?",
+      options: ["Medical equipment", "Imaging equipment", "In-date supplies", "A mix"],
+    },
+    items: {
+      label: "Make, model and quantity",
       placeholder: "e.g. 6 ventilators, 2 ultrasound carts",
     },
     timeline: {
@@ -108,7 +113,10 @@ export const contactForm = {
       ],
     },
     message: { label: "Message" },
+    topic: { label: "Topic" },
   },
   submit: "Send message",
   subject: "Message",
+  /** Hidden `topic` values and the subject each one sets. */
+  topics: { heal365: "Heal365 access request" },
 } as const;

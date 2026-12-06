@@ -20,6 +20,7 @@ export const contact = {
       { label: "Call", value: site.contact.phone, href: site.contact.phoneHref },
       { label: "Email", value: site.contact.email, href: site.contact.emailHref },
       { label: "Visit", value: site.contact.address.oneLine, href: null },
+      { label: "Area", value: site.serviceArea, href: null },
       // Hours: [confirm], row renders nothing while null.
       ...(site.contact.hours ? [{ label: "Hours", value: site.contact.hours, href: null }] : []),
     ] as { label: string; value: string; href: string | null }[],

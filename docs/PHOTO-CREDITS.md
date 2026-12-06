@@ -42,6 +42,12 @@ To replace a photo: drop the new file in `public/photos/` and update `src`, `alt
 | 41 | https://images.unsplash.com/photo-1710194572710-bbd92a2d3f9c | Unsplash License |
 | 42 | https://images.unsplash.com/photo-1581090466619-e945d2e2980e | Unsplash License |
 | 43 | https://images.unsplash.com/photo-1664902273035-82c35762a0b1 | Unsplash License |
-| 44 | https://images.unsplash.com/photo-1643618914793-7290ef46828f | Unsplash License |
-| 45 | https://images.unsplash.com/photo-1643618914793-7290ef46828f | Unsplash License |
+| 44 | https://images.unsplash.com/photo-1688565631550-ff8aa569f71a | Unsplash License |
+| 45 | https://images.unsplash.com/photo-1778151270682-15e0499454b3 | Unsplash License |
+| 46 | https://images.unsplash.com/photo-1691933880037-ce9d151ab922 | Unsplash License |
+| 47 | https://images.unsplash.com/photo-1770836037412-0dbb782e11e8 | Unsplash License |
+| 48 | https://images.unsplash.com/photo-1517120026326-d87759a7b63b | Unsplash License |
+| 49 | https://images.unsplash.com/photo-1743836798811-6208a08233c9 | Unsplash License |
+| 50 | https://images.unsplash.com/photo-1764046155497-ad7e50737ffa | Unsplash License |
+| 51 | https://images.unsplash.com/photo-1781710524270-f0751ed0c32e | Unsplash License |
 | map | OpenStreetMap tiles, violet tint | ODbL, credit on image |

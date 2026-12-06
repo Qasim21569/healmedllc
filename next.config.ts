@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/photos/**", search: "" },
       { pathname: "/brand/**", search: "" },
+      { pathname: "/heal365/**", search: "" },
     ],
   },
 };

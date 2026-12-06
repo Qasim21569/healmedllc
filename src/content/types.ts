@@ -63,6 +63,12 @@ export type PhotoId =
   | "43"
   | "44"
   | "45"
+  | "46"
+  | "47"
+  | "48"
+  | "49"
+  | "50"
+  | "51"
   | "map";
 
 export type PhotoBackdrop = "ice" | "lilac" | "violet" | "none";
@@ -86,7 +92,12 @@ export type PhotoEntry = {
 export type Point = {
   title: string;
   body: Lines;
+  /** Optional text link under the body (e.g. "About Heal365"). */
+  link?: Cta;
 };
+
+/** One FAQ entry. `null` answer = [confirm], the item renders nothing. */
+export type FaqItem = { question: string; answer: Pending<Lines>; link?: Cta };
 
 export type Tile = {
   title: string;

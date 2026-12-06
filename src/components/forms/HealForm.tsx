@@ -33,12 +33,15 @@ export function HealForm({
   kind,
   layout = "card",
   defaults,
+  hidden,
   className,
 }: {
   kind: FormKind;
   layout?: "card" | "inline";
   /** Pre-filled values, e.g. the service type on a service page. */
   defaults?: Record<string, string>;
+  /** Hidden fields sent with the form, e.g. `{ topic: "heal365" }`. */
+  hidden?: Record<string, string>;
   className?: string;
 }) {
   const config = formConfigs[kind];
@@ -56,7 +59,7 @@ export function HealForm({
   } = useForm<FieldValues>({
     resolver: zodResolver(schemas[kind]) as unknown as Resolver<FieldValues>,
     mode: "onTouched",
-    defaultValues: defaults,
+    defaultValues: { ...defaults, ...hidden },
   });
 
   const onSubmit = async (values: FieldValues) => {
@@ -120,6 +123,9 @@ export function HealForm({
                 : "grid grid-cols-1 gap-x-gutter gap-y-5 md:grid-cols-2",
             )}
           >
+            {Object.keys(hidden ?? {}).map((name) => (
+              <input key={name} type="hidden" {...register(name)} />
+            ))}
             {config.fields.map((field) => (
               <div
                 key={field.name}

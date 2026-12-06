@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { PageHeroContent } from "@/content/types";
 import { Section, type Theme } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealImage } from "@/components/ui/RevealImage";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs } from "@/lib/jsonld";
 import { cn } from "@/lib/utils";
 
 type NextSection = { theme: Theme; tone?: "canvas" | "surface" | "tint" };
@@ -30,10 +33,13 @@ export function PageHero({
   content,
   next = { theme: "light" },
   size = "display",
+  visual,
 }: {
   content: PageHeroContent;
   next?: NextSection;
   size?: "display" | "mega";
+  /** Replaces the photo band with custom media (Heal365 screenshot frame). */
+  visual?: ReactNode;
 }) {
   const { breadcrumb, h1, lead, ctas = [], photo } = content;
 
@@ -41,8 +47,20 @@ export function PageHero({
     <Section
       theme="brand"
       labelledBy="page-title"
-      className={cn("pt-[calc(var(--header-h)+var(--s-section-gap)*0.55)]", photo && "pb-0")}
+      className={cn(
+        "pt-[calc(var(--header-h)+var(--s-section-gap)*0.55)]",
+        Boolean(photo || visual) && "pb-0",
+      )}
     >
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          ...(breadcrumb.parent
+            ? [{ name: breadcrumb.parent.label, path: breadcrumb.parent.href }]
+            : []),
+          { name: breadcrumb.label },
+        ])}
+      />
       <nav aria-label="Breadcrumb" className="mb-[calc(var(--s-section-gap)*0.3)]">
         <ol className="type-label flex flex-wrap items-center gap-2.5 text-muted">
           <li>
@@ -107,7 +125,21 @@ export function PageHero({
         </div>
       )}
 
-      {photo && (
+      {visual && (
+        <div className="relative mt-[calc(var(--s-section-gap)*0.55)]">
+          <div
+            aria-hidden="true"
+            data-theme={next.theme}
+            className={cn(
+              "absolute -inset-x-margin-edge bottom-0 h-1/2",
+              tones[next.tone ?? "canvas"],
+            )}
+          />
+          <div className="relative">{visual}</div>
+        </div>
+      )}
+
+      {photo && !visual && (
         <div className="relative mt-[calc(var(--s-section-gap)*0.55)]">
           <div
             aria-hidden="true"

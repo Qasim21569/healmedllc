@@ -1,7 +1,7 @@
 # HANDOFF: current state
 
 > Wins if any doc disagrees. Update at the end of every phase: what changed, what's next, what's blocked, what needs Qasim's eyes.
-> **Last updated:** 2026-11-28 (by Claude, client changes batch 2: see "Client changes, 2026-11-28" below)
+> **Last updated:** 2026-12-06 (by Claude, client changes batch 3: see "Client changes, 2026-12-06" below)
 
 ## State
 
@@ -20,7 +20,7 @@
 | P8 Polish | ✅ | `5863cf7` | React 19 lint fixes, optional intro (off), orphans + GSAP removed, reduced-motion audit, bundle noted |
 | P9 Launch prep | ✅ | see `git log --grep "p9"` | Checklist below; no check failed, so no code changes |
 
-**Route count: 19** since 2026-11-28 (the three service sub-pages: `/service/professional-services`, `/service/biomedical-equipment-management`, `/service/rural-healthcare`). Before that, 16 (the build table). `/`, `/equipment-planning`, `/asset-disposition`, `/service`, `/about`, `/shop`, `/contact`, `/privacy`, `/terms`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/icon.png`, `/apple-icon.png` (all static `○`) and `/api/upload` (dynamic `ƒ`): the 14 the plan expected plus the two app icons. ("Generating static pages 17/17" in the log counts Next's internal error page too.)
+**Route count: 20** since 2026-12-06 (`/heal365`). 19 from 2026-11-28 (the three service sub-pages: `/service/professional-services`, `/service/biomedical-equipment-management`, `/service/rural-healthcare`). Before that, 16 (the build table). `/`, `/equipment-planning`, `/asset-disposition`, `/service`, `/about`, `/shop`, `/contact`, `/privacy`, `/terms`, `/_not-found`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/icon.png`, `/apple-icon.png` (all static `○`) and `/api/upload` (dynamic `ƒ`): the 14 the plan expected plus the two app icons. ("Generating static pages 17/17" in the log counts Next's internal error page too.)
 
 **Verification at P9:** `npx tsc --noEmit` clean · `npx eslint src` clean · `npx next build` green, 16 routes · `npx vitest run` 31 tests green (content rules, photo ids, pending values, schemas, submit pipeline, Turnstile, email, SEO, JSON-LD) · SSR greps: every page's headings, forms and anchors are in its `.html`; `<title>`, `application/ld+json` and `legalName":"Heal Med LLC"` on every route; `og:image` on every route.
 
@@ -52,7 +52,7 @@ Qasim can't run the site, so Claude ran the production build (`next start`) and 
 From Qasim's call with the client. Spec: `docs/superpowers/specs/2026-11-28-client-changes-design.md`. Qasim approved the recommended defaults.
 
 **Done**
-- **Home:** hero labels ("Heal Med LLC · Sacramento, CA", "Planning · Disposition · Service") removed. Card, row and point numbers removed. The Service card summary and the What we do chips name the new service categories. The statement section gains an **in-date supplies card**: hospitals throw away in-date monitoring and surgical supplies; HEAL buys them and sends them to facilities in developing countries. "We buy" (drift columns) is replaced by a **HEAL 365** brand band. "Equipment we know" is removed. A **brand marquee** ("Brands we buy": Philips, GE HealthCare, Mindray, Dräger, Siemens Healthineers, Alcon, Masimo, Stryker, Olympus, Karl Storz) sits after What we do. Brand names are text, not logos; under reduced motion they show as a still, wrapped list. Lifecycle steps show a dot that lights instead of a numeral.
+- **Home:** hero labels ("Heal Med LLC · Sacramento, CA", "Planning · Disposition · Service") removed. Card, row and point numbers removed. The Service card summary and the What we do chips name the new service categories. The statement section gains an **in-date supplies card**: hospitals throw away in-date monitoring and surgical supplies; HEAL buys them and sends them to facilities in developing countries. "We buy" (drift columns) is replaced by a **Heal365** brand band. "Equipment we know" is removed. A **brand marquee** ("Brands we buy": Philips, GE HealthCare, Mindray, Dräger, Siemens Healthineers, Alcon, Masimo, Stryker, Olympus, Karl Storz) sits after What we do. Brand names are text, not logos; under reduced motion they show as a still, wrapped list. Lifecycle steps show a dot that lights instead of a numeral.
 - **Asset Disposition:** "What we buy" is now four photo tiles: Medical equipment (04), Imaging equipment (24, new), In-date patient monitoring supplies (21), In-date surgical supplies (25, new). Brand marquee after it; step numbers removed. The FAQ "Where do you operate?" says nationwide. The hero lead mentions in-date supplies.
 - **Service:** `/service` is now a hub (three category cards, How we help without numbers, request form). There are three new pages from one template (`ServiceCategoryPage`): hero with a Home / Service / page breadcrumb, "What's included" cards, a dark steps band, and the request form with that page's service pre-selected. Biomedical equipment management also shows the ventilator, ultrasound and histology cards; Professional services has a proof-of-work section that stays hidden (`service.proofOfWork: null`). The service form's "Equipment type" select is now "Service needed" (`serviceType`: the three page titles + "Not sure"; a test keeps them in sync).
 - **Shop:** each category gets "View on eBay" / "View on DOTmed" buttons once the store URLs exist. Store cards lost their "Store 01" labels.
@@ -63,24 +63,70 @@ From Qasim's call with the client. Spec: `docs/superpowers/specs/2026-11-28-clie
 - **Photos:** new Unsplash slots 24 (CT scanner), 25 (surgical instrument tray), 42 (technician at a bench, 21:9), 43 (anesthesia workstation, 21:9), 44 and 45 (country road, 21:9 and 4:5). Files for 05, 06, 07, 09, 20, 22 and 26 were deleted (their sections are gone); the slots are kept as `null`. `scripts/fetch-stock-photos.mjs` takes `SLOTS=24,25` to rebuild only some slots and a `"centre"` focus per slot. Monitoring supplies uses a patient monitor (21) as a stand-in until a supplies photo exists.
 
 **Waiting on the client (all `null`, render nothing)**
-- **Public eBay and DOTmed store URLs.** The links supplied (`ebay.com/sh/lst/active`, `dotmed.com/users/my/listings.html`) are seller dashboards that only open when signed in to HEAL's account, so they are not used. Set `site.stores` and every store button appears (Shop hero, category buttons, store cards, Home shop, footer).
+- **Public eBay and DOTmed store URLs.** *(Superseded 2026-12-06: Ahmed's links are now used as supplied, see batch 3.)* The links supplied (`ebay.com/sh/lst/active`, `dotmed.com/users/my/listings.html`) are seller dashboards that only open when signed in to HEAL's account, so they are not used. Set `site.stores` and every store button appears (Shop hero, category buttons, store cards, Home shop, footer).
 - **LinkedIn URL** → `site.social.linkedin`.
-- **HEAL 365:** what it is and its URL. The band says only that it is HEAL's customer portal, coming soon, and links to Contact. Set `home.heal365.url` to link out ("Open HEAL 365").
+- **Heal365:** what it is and its URL. The band says only that it is HEAL's customer portal, coming soon, and links to Contact. Set `home.heal365.url` to link out ("Open Heal365").
 - **Proof of work** photos and descriptions for Professional services → `service.proofOfWork`.
 - **Legal review** of the new privacy and terms.
 
 **Needs Qasim's eyes (2026-11-28)**
-- Home: hero top spacing without the labels; supplies card in the statement section; marquee size (`type-statement`, muted) and speed; HEAL 365 band (brand, wordmark at display size).
+- Home: hero top spacing without the labels; supplies card in the statement section; marquee size (`type-statement`, muted) and speed; Heal365 band (brand, wordmark at display size).
 - Disposition: four tiles at 2 / 4 columns; the long tile title "In-date patient monitoring supplies".
 - Service hub cards and the three sub-pages at 375 and 1440; the breadcrumb with three crumbs on phones; the service select pre-filled on each sub-page.
 - Step cards with the dot marker and bottom-aligned text (Planning, Disposition "Why sell", service pages).
 - New photo crops: 42 to 45 and 24, 25.
 
+## Client changes, 2026-12-06
+
+Batch 3. Spec: `docs/CHANGES-BATCH-3.md` (final, copy approved word for word). Commit: see `git log --grep "batch 3"`. **Not pushed.**
+
+**Done**
+- **Global:** the portal is **Heal365** everywhere (one word; "HEAL 365" removed from code and docs, none left in `.next/server`). `site.ts` gains `heal365` (`heal365.healmedllc.com`, sign-in URL), `serviceArea`, `brandsDisclaimer` and the store URLs. Header: "Client sign in" (external, desktop) before Sell equipment. Mobile menu: Heal365 link plus a sign-in link. Footer: 5 columns (Services, Service, Company + Heal365, Shop, contact) and a "Serving hospitals and healthcare facilities nationwide." line. Contact details gain an "Area" row.
+- **`/heal365` (new route):** hero with a framed screenshot (photo 27 until `public/heal365/overview.webp` exists), What you see (6 cards), How it works (5 steps, dark), Security, Request access (contact form with a hidden `topic: heal365`, email subject "Heal365 access request", plus a sign-in link), FAQ. Home's Heal365 band is rewritten (wordmark, h2, body, "See how Heal365 works" + "Client sign in"; device screenshot on the right once `public/heal365/device.webp` exists). Disposition "Why sell" card 4 is back ("Every device on the record", links to `/heal365`).
+- **Service:** every sub-page runs the full template: hero → Overview with "At a glance" (light) → What's included, 2 columns (surface) → page blocks → How it works (dark cards) → Why HEAL (light) → FAQ (surface) → Related services (light) → request form (pre-selected). Professional services: Hiring on demand (3 points), then Work we do (21:9 lead + five 4:5 stock photos, I3/I4, "the kinds of jobs we do", no project claims) with the "Equipment we install and move" chips (tint). Biomedical: equipment cards with spec lines filled, wider equipment chip list, banner, Ways to work with us (tint), Compliance band (plain text list, no logos or "certified" wording). Rural: Who it's for chips. Hub: new h1 and lead, overview paragraph, categories (surface), How we help, FAQ, form.
+- **Asset Disposition:** h1 "We recover the value of hospital assets." and the new lead. Tiles get a one-line caption and ids (`#equipment`, `#imaging`, `#monitoring-supplies`, `#surgical-supplies`). New **In-date supplies** section (`#supplies`, brand theme, photo 25, list, small print, "Sell your supplies" → `#offer`). Offer form gains a "What are you selling?" select (Medical equipment · Imaging equipment · In-date supplies · A mix). Three FAQ items added; the FAQ now uses the shared `FaqSection`. The brand strip shows `site.brandsDisclaimer` here only.
+- **Brand logo strip:** `site.brands.items` are `{ name, logo }`. `BrandMarquee` (server) reads each SVG's viewBox at build time (`src/lib/public-files.ts`); `BrandStrip` (client) renders each as a CSS mask in `--muted`, 36 × multiplier high (28px floor), 72 × multiplier gap, no dots, 8% edge fade; mouse hover slows it to 0.4 (`Marquee` `hoverRate`); reduced motion = still grid (5 / 3 per row). **No logo is drawn or traced**; a missing file shows the name as text. `tests/brands.test.ts` warns which files are missing (all ten today).
+- **Shop:** store URLs are Ahmed's links as supplied (`site.stores`), so every store button now shows (Shop hero, category buttons, store cards, Home shop, footer). Categories take `ebayUrl` / `dotmedUrl` overrides (all `null`, fall back to the store). Store URLs stay out of JSON-LD `sameAs`.
+- **Home:** supplies card uses Ahmed's wording, CTA → `/asset-disposition#supplies`. Hero has no eyebrow labels (checked in source and SSR HTML).
+- **Legal:** privacy gains "Heal365 accounts", terms gain "Trademarks"; both say "Last updated December 6, 2026". **Ahmed or a lawyer still reviews both pages.**
+- **SEO:** new titles and descriptions (§10.1). JSON-LD: LocalBusiness `areaServed` (United States) and `knowsAbout`; `Service` on `/service`, the three sub-pages and Disposition (`Medical equipment buyback`); `BreadcrumbList` from every `PageHero`; `FAQPage` on Disposition, the Service hub, the three sub-pages and Heal365; `WebApplication` on `/heal365` (no `offers`). `redirects.ts`: the 14 old WordPress patterns (all 308). `INDEXABLE` (`src/lib/seo.ts`): only `VERCEL_ENV=production` builds are indexed; anything else gets `noindex, nofollow` and a disallow-all robots.txt (checked both ways). Sitemap has `lastModified` (build date) and the §10.5 priorities.
+- **Photos:** new Unsplash slots 46 to 51 (Work we do: ultrasound console, wall monitor set-up, equipment on a cart in a corridor, bench testing, pallets at a loading bay, technician at an anesthesia machine). Rural 44 (technician at a bedside monitor, 21:9) and 45 (small patient room, 4:5) replace the country road. Credits in `docs/PHOTO-CREDITS.md`.
+- **New shared pieces:** `FaqSection` (accordion + FAQPage), `JsonLd`, `StepCards` `columns` prop and optional body/link, `PageHero` `visual` prop, `FormSection` `hidden` / `tint` / `after`, `HealForm` `hidden`.
+
+**Decisions and small deviations (Claude)**
+- JSON-LD `areaServed` follows §10.2 (`Country: United States`) rather than the `serviceArea` string in §1.2; the string is used on the Contact page.
+- Spec descriptions over 160 characters were trimmed lightly: Home (drops ", California" and "the"), Disposition (drops "surplus"), Service ("across the US" → "nationwide"), About ("healthcare facilities" → "clinics"). A test now enforces < 160.
+- Headings the spec didn't give: "Questions about Heal365.", "Questions about service.", "Questions about professional services.", "Questions about equipment management.", "Questions about rural service.", "The work we take on.", "From a call to a job done.", "From the fault to the record.", "Start with a conversation."; hub overview eyebrow "Nationwide".
+- Related services is light, not surface: the request form right after it is surface, and two surfaces would merge.
+- Rural "Who it's for" follows the template order (after What we offer), not the §4.5 list order.
+- Offer form: the free-text field is relabelled "Make, model and quantity" so it doesn't share the new select's label.
+- Sitemap: routes the spec doesn't give a priority (Planning, About, Shop, Contact) keep 0.7.
+
+**§9 numbering grep (built HTML, 2026-12-06):** `>0[1-9]<`, `0[1-9] ·` and `Step [0-9]` return 0 matches on all 13 page routes, `/equipment-planning` included. One `<h1>` per page.
+
+**Verification:** `npx tsc --noEmit` clean · `npx eslint src tests` clean · `npx next build` green, 20 routes · `npx vitest run` 36 tests green · SSR greps: `/heal365` hero, FAQ and WebApplication; "We recover the value of hospital assets" in `/asset-disposition`; `heal365.healmedllc.com/sign-in` in the header HTML; Service + BreadcrumbList + FAQPage on service routes; no "HEAL 365" in `.next/server`.
+
+**Waiting on the client / Qasim (fall back or render nothing until set)**
+- **Logo SVGs** in `public/brands/` (Qasim): `philips.svg`, `ge-healthcare.svg`, `mindray.svg`, `drager.svg`, `siemens-healthineers.svg`, `alcon.svg`, `masimo.svg`, `stryker.svg`, `olympus.svg`, `karl-storz.svg`. Official files only; run each through `npx svgo` (dev only) without changing shapes. Names show as text until then.
+- **Heal365 screenshots** in `public/heal365/`: `overview.webp` (2400×1350, hero) and `device.webp` (Home band). Photo 27 / text-only until then.
+- **LinkedIn company page URL** (none exists yet) → `site.social.linkedin`.
+- **Legal review** of privacy and terms.
+- **Public store URLs**, if HEAL gets them: swap the two strings in `site.stores`.
+
+**Needs Qasim's eyes (2026-12-06)**
+- **Heal365:** hero frame with the photo-27 fallback; 6 feature cards (3 columns); 5 steps at 3 / 5 columns on dark; Security band; access form with the sign-in link; Home band without a screenshot.
+- **Header / menu / footer:** "Client sign in" spacing next to Sell equipment; mobile menu sign-in link; 5-column footer at 768 and 1440.
+- **Service hub:** overview paragraph at `type-h3`; FAQ.
+- **Service sub-pages:** Overview + At a glance; 2-column included cards (8 on biomedical); title-only cards (biomedical steps, rural Why HEAL) may look sparse at the 280 × multiplier min height; Work we do gallery (lead 21:9, five 4:5 at 5 columns from 1024) and its crops; chip lists; Compliance band; Related cards; new rural photos 44 and 45.
+- **Disposition:** new h1; tile captions; In-date supplies brand section (list, small print; photo 25 is also a tile); offer form with the new select; brand strip text fallback and disclaimer.
+- **Brand strip:** text fallback at `type-h3` (logos once files exist), hover slow-down, edge fade, reduced-motion grid.
+- **Shop:** category store buttons now visible.
+
 ## Where things are
 
 - **Pages:** `src/app/(site)/*/page.tsx`. Each page file lists its sections and theme rhythm in a comment.
 - **Copy:** `src/content/*.ts` (typed; `null` = waiting on Ahmed). One file per page, plus `site.ts` (nav, contact, footer, stores, socials), `forms.ts`, `photos.ts`, `seo.ts`, `legal.ts`.
-- **Sections:** `src/components/sections/` (PageHero, SectionHead, StepCards, FormSection, LegalBody; `home/`, `planning/`, `service/`).
+- **Sections:** `src/components/sections/` (PageHero, SectionHead, StepCards, FormSection, FaqSection, BrandMarquee + BrandStrip, LegalBody; `home/`, `planning/`, `service/`, `heal365/`, `disposition/`).
 - **Primitives:** `src/components/ui/`: MaskText, SwapMaskText, Reveal, RevealImage, ParallaxContainer, ResponsiveImage, Marquee (T5), Accordion, Button, SmartLink, Eyebrow, Photo, Icon, Wordmark, ScrollFillText (T3), HoverFollowImage (I7), BreakoutTile (I5), PulseSteps (T4), Collage (I4). DriftColumns (I8) was deleted on 2026-11-28 with the "We buy" section.
 - **Chrome:** `src/components/layout/` (SiteChrome, Header, MobileMenu, Footer, Section, Intro), `src/components/providers/` (SmoothScrollProvider, TransitionProvider), `src/app/(site)/template.tsx`, `src/app/not-found.tsx`.
 - **Forms:** `src/lib/forms/` (schemas, config, submit, actions, email), `src/components/forms/` (HealForm, FileField, useTurnstile), `src/app/api/upload/route.ts`.

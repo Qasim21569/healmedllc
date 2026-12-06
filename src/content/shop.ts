@@ -1,4 +1,4 @@
-import type { Lines, PageHeroContent, PhotoId } from "./types";
+import type { Cta, Lines, PageHeroContent, Pending, PhotoId } from "./types";
 import { site, storeCtas } from "./site";
 
 export type ShopCategory = {
@@ -6,6 +6,9 @@ export type ShopCategory = {
   title: string;
   body: Lines;
   photo: PhotoId;
+  /** Category-specific store pages; `null` falls back to the store URL. */
+  ebayUrl: Pending<string>;
+  dotmedUrl: Pending<string>;
 };
 
 export type StoreCard = {
@@ -38,7 +41,6 @@ export const shop = {
         "and DOTmed stores.",
       ],
     },
-    /** Store buttons only appear once the store URLs are confirmed. */
     ctas: storeCtas(storeLabels),
     photo: "35",
   } satisfies PageHeroContent,
@@ -51,23 +53,29 @@ export const shop = {
         title: "Cables",
         body: { desktop: ["Patient cables, leads and power", "cables for common systems."] },
         photo: "36",
+        ebayUrl: null,
+        dotmedUrl: null,
       },
       {
         id: "parts",
         title: "Parts",
         body: { desktop: ["Tested replacement parts pulled", "from retired equipment."] },
         photo: "37",
+        ebayUrl: null,
+        dotmedUrl: null,
       },
       {
         id: "batteries",
         title: "Batteries",
         body: { desktop: ["Replacement batteries for monitors,", "ventilators and carts."] },
         photo: "38",
+        ebayUrl: null,
+        dotmedUrl: null,
       },
     ] satisfies readonly ShopCategory[],
-    /** Where a category tile leads while the store URLs are unknown. */
+    /** Where a category tile itself leads (the store buttons sit under it). */
     fallbackHref: "#stock-check",
-    /** Per-category store buttons (client call, 2026-11-28), once URLs exist. */
+    /** Per-category store buttons (client call, 2026-11-28). */
     storeLabels: { ebay: "View on eBay", dotmed: "View on DOTmed" },
   },
 
@@ -104,3 +112,14 @@ export const shop = {
     } satisfies Lines,
   },
 } as const;
+
+/** Store buttons for one category: its own page if set, else the store. */
+export function categoryStoreCtas(item: ShopCategory): Cta[] {
+  const labels = shop.categories.storeLabels;
+  const ebay = item.ebayUrl ?? site.stores.ebay;
+  const dotmed = item.dotmedUrl ?? site.stores.dotmed;
+  const out: Cta[] = [];
+  if (ebay) out.push({ label: labels.ebay, href: ebay, external: true });
+  if (dotmed) out.push({ label: labels.dotmed, href: dotmed, external: true });
+  return out;
+}

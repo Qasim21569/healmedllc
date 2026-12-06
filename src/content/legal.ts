@@ -26,7 +26,7 @@ const holding: Lines = {
 export const privacy: LegalPage = {
   breadcrumb: { label: "Privacy policy" },
   h1: { desktop: ["Privacy policy"] },
-  updated: "Last updated November 28, 2026",
+  updated: "Last updated December 6, 2026",
   approved: true, // [confirm] Ahmed or a lawyer to review
   holding,
   sections: [
@@ -75,6 +75,20 @@ export const privacy: LegalPage = {
           "before they are resold, redeployed or",
           "recycled. Ask us about the process if you",
           "need it for your records.",
+        ],
+      },
+    },
+    {
+      heading: "Heal365 accounts",
+      body: {
+        desktop: [
+          "If your hospital uses Heal365, we hold the",
+          "details needed to run your account: your",
+          "name, work email, role, and a record of",
+          "sign-ins and actions in the portal. Heal365",
+          "holds equipment records only and is not",
+          "designed to hold patient information. Your",
+          "hospital's admin controls who has access.",
         ],
       },
     },
@@ -132,7 +146,7 @@ export const privacy: LegalPage = {
 export const terms: LegalPage = {
   breadcrumb: { label: "Terms of use" },
   h1: { desktop: ["Terms of use"] },
-  updated: "Last updated November 28, 2026",
+  updated: "Last updated December 6, 2026",
   approved: true, // [confirm] Ahmed or a lawyer to review
   holding,
   sections: [
@@ -212,6 +226,19 @@ export const terms: LegalPage = {
           "in writing. Your team should confirm",
           "equipment is ready before it goes back",
           "into clinical use.",
+        ],
+      },
+    },
+    {
+      heading: "Trademarks",
+      body: {
+        desktop: [
+          "Manufacturer names and logos on this site",
+          "belong to their owners. We show them only",
+          "to identify equipment we buy, sell or",
+          "service. HEAL is not affiliated with or",
+          "endorsed by these manufacturers unless we",
+          "say so.",
         ],
       },
     },

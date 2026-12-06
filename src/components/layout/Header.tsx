@@ -9,6 +9,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { MobileMenu } from "./MobileMenu";
@@ -19,8 +20,8 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Header (PLAYBOOK §6). Fixed, 76px (64 under 1024). Vector logo left (violet
- * on light sections, white on brand and dark), six links centre, "Sell
- * equipment" right; under 1024 a 44px round button that morphs between burger
+ * on light sections, white on brand and dark), six links centre, "Client sign
+ * in" (Heal365, external) and "Sell equipment" right; under 1024 a 44px round button that morphs between burger
  * and close. Theme follows the section under it (T6). Transparent at the top,
  * solid + float shadow after 80px; hides on scroll down past 240px and returns
  * on scroll up.
@@ -125,7 +126,18 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-[calc(28*var(--multiplier))] lg:flex">
+            <SmartLink
+              href={site.signIn.href}
+              external
+              className="group/signin inline-flex min-h-11 items-center gap-1.5 type-small"
+            >
+              {site.signIn.label}
+              <Icon
+                name="arrow-up-right"
+                className="transition-transform duration-300 ease-heal group-hover/signin:translate-x-0.5 group-hover/signin:-translate-y-0.5"
+              />
+            </SmartLink>
             <Button href={site.headerCta.href} className="min-h-11">
               {site.headerCta.label}
             </Button>

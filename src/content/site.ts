@@ -6,19 +6,24 @@ import type { Cta, Lines, Pending } from "./types";
  */
 
 /**
- * Public store URLs. The links supplied on 2026-11-28
- * (ebay.com/sh/lst/active, dotmed.com/users/my/listings.html) are the seller
- * dashboards, which only open for someone signed in to HEAL's account, so
- * they are not used. Set the public store pages here (e.g.
- * https://www.ebay.com/str/<store-name>) and every store button appears.
+ * Store links (batch 3, 2026-12-06): Ahmed's links, used as supplied. If
+ * HEAL's public store URLs appear later, swapping these two strings is the
+ * only change. They stay out of JSON-LD `sameAs` (not public profiles).
  */
-const stores: { ebay: Pending<string>; dotmed: Pending<string> } = {
-  ebay: null, // [need] public eBay store URL
-  dotmed: null, // [need] public DOTmed listings URL
+const stores = {
+  ebay: "https://www.ebay.com/sh/lst/active",
+  dotmed: "https://www.dotmed.com/users/my/listings.html",
+};
+
+/** Heal365, HEAL's client portal (one word, as in the portal's own UI). */
+const heal365 = {
+  name: "Heal365",
+  url: "https://heal365.healmedllc.com",
+  signInUrl: "https://heal365.healmedllc.com/sign-in",
 };
 
 const social: { linkedin: Pending<string>; instagram: Pending<string> } = {
-  linkedin: null, // [need] HEAL's LinkedIn company page URL (client call, 2026-11-28)
+  linkedin: null, // [need] no public HEAL company page exists yet
   instagram: null, // [need] Instagram URL
 };
 
@@ -52,20 +57,37 @@ export const site = {
   stores,
   social,
 
-  /** Brand marquee (client call, 2026-11-28): makes we buy. Names only, no logo artwork. */
+  heal365,
+
+  serviceArea: "Nationwide, from Sacramento, California",
+  /** Under the brand strip on Asset Disposition only (CHANGES-BATCH-3 §2.3). */
+  brandsDisclaimer: {
+    desktop: [
+      "Brand names and logos belong to their owners",
+      "and are shown only to identify equipment we",
+      "buy. HEAL is not affiliated with or endorsed",
+      "by these manufacturers.",
+    ],
+  } satisfies Lines,
+
+  /**
+   * Brand logo strip (batch 3). Qasim adds the official files to
+   * /public/brands/; nothing is drawn or traced here. A brand whose file is
+   * missing shows its name as text, so the build never breaks.
+   */
   brands: {
     label: "Brands we buy",
     items: [
-      "Philips",
-      "GE HealthCare",
-      "Mindray",
-      "Dräger",
-      "Siemens Healthineers",
-      "Alcon",
-      "Masimo",
-      "Stryker",
-      "Olympus",
-      "Karl Storz",
+      { name: "Philips", logo: "/brands/philips.svg" },
+      { name: "GE HealthCare", logo: "/brands/ge-healthcare.svg" },
+      { name: "Mindray", logo: "/brands/mindray.svg" },
+      { name: "Dräger", logo: "/brands/drager.svg" },
+      { name: "Siemens Healthineers", logo: "/brands/siemens-healthineers.svg" },
+      { name: "Alcon", logo: "/brands/alcon.svg" },
+      { name: "Masimo", logo: "/brands/masimo.svg" },
+      { name: "Stryker", logo: "/brands/stryker.svg" },
+      { name: "Olympus", logo: "/brands/olympus.svg" },
+      { name: "Karl Storz", logo: "/brands/karl-storz.svg" },
     ],
   },
 
@@ -79,6 +101,10 @@ export const site = {
   ],
 
   headerCta: { label: "Sell equipment", href: "/asset-disposition#offer" } satisfies Cta,
+  /** Quiet external link before the header button (desktop) and in the menu bar. */
+  signIn: { label: "Client sign in", href: heal365.signInUrl },
+  /** Extra link in the mobile menu, after the six nav items. */
+  menuExtra: { label: "Heal365", href: "/heal365" },
 
   menu: {
     open: "Open menu",
@@ -108,11 +134,23 @@ export const site = {
         ],
       },
       {
+        title: "Service",
+        links: [
+          { label: "Professional services", href: "/service/professional-services" },
+          {
+            label: "Biomedical equipment management",
+            href: "/service/biomedical-equipment-management",
+          },
+          { label: "Rural healthcare", href: "/service/rural-healthcare" },
+        ],
+      },
+      {
         title: "Company",
         links: [
           { label: "Our story", href: "/about#story" },
           { label: "Team", href: "/about#team" },
           { label: "Careers", href: "/about#careers" },
+          { label: "Heal365", href: "/heal365" },
         ],
       },
       {
@@ -133,6 +171,7 @@ export const site = {
       { label: "Terms", href: "/terms" },
     ] satisfies readonly Cta[],
     socialLabels: { linkedin: "LinkedIn", instagram: "Instagram" },
+    serving: "Serving hospitals and healthcare facilities nationwide.",
     wordmark: "HEAL",
   },
 } as const;

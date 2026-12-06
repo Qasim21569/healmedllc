@@ -43,6 +43,7 @@ export const formConfigs: Record<FormKind, FormConfig> = {
       phone,
       organization,
       { name: "location", kind: "text", required: true, wide: true, ...offerForm.fields.location },
+      { name: "category", kind: "select", wide: true, ...offerForm.fields.category },
       { name: "items", kind: "textarea", required: true, wide: true, ...offerForm.fields.items },
       { name: "timeline", kind: "select", wide: true, ...offerForm.fields.timeline },
       {

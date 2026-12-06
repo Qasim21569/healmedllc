@@ -6,14 +6,14 @@ Source: Qasim's call notes with the client (Ahmed), plus five annotated screensh
 
 - **Brand marquee:** brand names as text in Host Grotesk (muted, brand-dot separators), not logo artwork. Brands: Philips, GE HealthCare, Mindray, Dräger, Siemens Healthineers, Alcon, Masimo, Stryker, Olympus, Karl Storz. On Home (after What we do) and Disposition (after What we buy). Reduced motion: a static wrapped list.
 - **Legal:** privacy and terms rewritten for an HTM business that buys and sells used medical equipment; published (`approved: true`) and flagged in HANDOFF for Ahmed or a lawyer to review.
-- **HEAL 365:** brand band in the old "We buy" slot on Home. Copy only says it is HEAL's customer portal and is coming soon. Button goes to Contact until `home.heal365.url` is set, then it links out.
+- **Heal365:** brand band in the old "We buy" slot on Home. Copy only says it is HEAL's customer portal and is coming soon. Button goes to Contact until `home.heal365.url` is set, then it links out.
 - **Disposition "What we buy":** four photo tiles: Medical equipment (04), Imaging equipment (24, new), In-date patient monitoring supplies (21), In-date surgical supplies (25, new).
 - **Wording:** "developing countries", not "3rd world".
-- **Missing inputs stay `null`** and render nothing: public eBay and DOTmed URLs (the supplied ones are seller dashboards), LinkedIn URL, HEAL 365 URL, proof-of-work photos.
+- **Missing inputs stay `null`** and render nothing: public eBay and DOTmed URLs (the supplied ones are seller dashboards), LinkedIn URL, Heal365 URL, proof-of-work photos.
 
 ## Page changes
 
-**Home:** hero labels removed; card numbers removed; Service card summary and What we do chips name the new service categories. Statement points lose their numbers and gain an in-date supplies card. "We buy" replaced by HEAL 365; "Equipment we know" removed; brand marquee added. Lifecycle steps show a dot instead of a numeral.
+**Home:** hero labels removed; card numbers removed; Service card summary and What we do chips name the new service categories. Statement points lose their numbers and gain an in-date supplies card. "We buy" replaced by Heal365; "Equipment we know" removed; brand marquee added. Lifecycle steps show a dot instead of a numeral.
 
 **Asset Disposition:** new categories, marquee, step numbers removed, FAQ "Where do you operate?" says nationwide.
 

@@ -22,6 +22,8 @@ type MarqueeProps = PropsWithChildren & {
   max: string;
   /** Base speed in `max` units per second. */
   speed: number;
+  /** Playback rate while a fine pointer hovers the strip (1 = no change). */
+  hoverRate?: number;
 };
 
 /**
@@ -29,7 +31,14 @@ type MarqueeProps = PropsWithChildren & {
  * are nudged by scroll velocity. Reduced motion: stands still.
  * (The useSpring here smooths scroll velocity input; it moves nothing on its own.)
  */
-export default function Marquee({ children, max, speed, className, style }: MarqueeProps) {
+export default function Marquee({
+  children,
+  max,
+  speed,
+  className,
+  style,
+  hoverRate = 1,
+}: MarqueeProps) {
   const reduced = useReducedMotion();
   const value = parseFloat(max);
   const unit = max.slice(value.toString().length);
@@ -45,10 +54,14 @@ export default function Marquee({ children, max, speed, className, style }: Marq
   );
   const x = useTransform(baseX, (v) => `${wrap(0, value, v)}${unit}`);
   const direction = useRef(1);
+  // Hover slow-down: the rate eases toward its target each frame (no spring).
+  const rate = useRef(1);
+  const targetRate = useRef(1);
 
   useAnimationFrame((_, delta) => {
     if (reduced) return;
-    let moveBy = direction.current * speed * (delta / 1000);
+    rate.current += (targetRate.current - rate.current) * Math.min(1, delta / 200);
+    let moveBy = direction.current * speed * rate.current * (delta / 1000);
     const factor = velocityFactor.get();
     if (factor < 0) direction.current = -1;
     else if (factor > 0) direction.current = 1;
@@ -57,7 +70,15 @@ export default function Marquee({ children, max, speed, className, style }: Marq
   });
 
   return (
-    <div className="overflow-hidden">
+    <div
+      className="overflow-hidden"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") targetRate.current = hoverRate;
+      }}
+      onPointerLeave={() => {
+        targetRate.current = 1;
+      }}
+    >
       <motion.div className={cn("flex w-max whitespace-nowrap", className)} style={{ x, ...style }}>
         {children}
       </motion.div>

@@ -1,17 +1,18 @@
 import { disposition } from "@/content/disposition";
 import { Section } from "@/components/layout/Section";
 import { BrandMarquee } from "@/components/sections/BrandMarquee";
+import { Supplies } from "@/components/sections/disposition/Supplies";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { FormSection } from "@/components/sections/FormSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { StepCards } from "@/components/sections/StepCards";
-import Accordion from "@/components/ui/Accordion";
 import { BreakoutTile } from "@/components/ui/BreakoutTile";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MaskText } from "@/components/ui/MaskText";
 import { PulseSteps } from "@/components/ui/PulseSteps";
-import { faqPage, jsonLdScript } from "@/lib/jsonld";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { service as serviceLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import { present } from "@/lib/utils";
 
@@ -19,18 +20,22 @@ export const metadata = pageMetadata("/asset-disposition");
 
 /**
  * Asset Disposition. No signature.
- * Rhythm: brand → light → surface (brands) → tint → dark → surface → light → (brand footer).
+ * Rhythm: brand → light → surface (brands) → brand (supplies) → tint → dark
+ * → surface → light (FAQ) → (brand footer).
  */
 export default function Page() {
   const { whatWeBuy, howItWorks, whySell, offer, faq } = disposition;
   const cards = whySell.cards.filter(present);
-  const faqItems = faq.items.filter((item) => item.answer !== null);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(faqPage(faqItems)) }}
+      <JsonLd
+        data={serviceLd({
+          name: "Asset Disposition",
+          serviceType: "Medical equipment buyback",
+          description: disposition.hero.lead,
+          path: "/asset-disposition",
+        })}
       />
       <PageHero content={disposition.hero} />
 
@@ -44,18 +49,29 @@ export default function Page() {
         </div>
         <ul className="mt-[calc(var(--s-section-gap)*0.4)] grid grid-cols-2 gap-x-gutter gap-y-12 lg:grid-cols-4">
           {whatWeBuy.tiles.map((tile, i) => (
-            <li key={tile.title}>
+            <li key={tile.id} id={tile.id}>
               <BreakoutTile
-                {...tile}
+                title={tile.title}
+                photo={tile.photo}
+                href={tile.href}
                 sizes="(min-width: 1024px) 23vw, 45vw"
                 delay={(i % 4) * 0.08}
-              />
+              >
+                <MaskText
+                  as="p"
+                  className="type-small text-body"
+                  lines={tile.caption}
+                  delay={0.1}
+                />
+              </BreakoutTile>
             </li>
           ))}
         </ul>
       </Section>
 
-      <BrandMarquee surface />
+      <BrandMarquee surface disclaimer />
+
+      <Supplies />
 
       <Section theme="light" tint labelledBy="process-title">
         <SectionHead eyebrow={howItWorks.eyebrow} title={howItWorks.h2} id="process-title" />
@@ -80,21 +96,7 @@ export default function Page() {
         photo={offer.photo}
       />
 
-      <Section theme="light" labelledBy="faq-title">
-        <div className="grid grid-cols-1 gap-x-gutter gap-y-10 md:grid-cols-[1fr_1.9fr]">
-          <div className="flex flex-col gap-6">
-            <Eyebrow>{faq.eyebrow}</Eyebrow>
-            <MaskText as="h2" id="faq-title" className="type-h2 text-ink" lines={faq.h2} />
-          </div>
-          <Accordion
-            defaultOpen={0}
-            items={faqItems.map((item) => ({
-              title: item.question,
-              body: <MaskText as="p" className="type-body max-w-[52ch]" lines={item.answer!} />,
-            }))}
-          />
-        </div>
-      </Section>
+      <FaqSection id={faq.id} eyebrow={faq.eyebrow} h2={faq.h2} items={faq.items} />
     </>
   );
 }

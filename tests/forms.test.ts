@@ -139,7 +139,7 @@ describe("email", () => {
       phone: undefined,
       timeline: undefined,
     });
-    expect(text).toContain("What are you selling?:\n<b>2 pumps</b>");
+    expect(text).toContain("Make, model and quantity:\n<b>2 pumps</b>");
     expect(text).not.toContain("Phone");
     expect(html).toContain("&lt;b&gt;2 pumps&lt;/b&gt;");
   });

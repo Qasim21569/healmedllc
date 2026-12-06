@@ -44,6 +44,7 @@ export const offerSchema = z.object({
   phone: optional(40),
   organization: required(fieldNouns.organization),
   location: required(fieldNouns.location),
+  category: oneOf(offerForm.fields.category.options),
   items: required(fieldNouns.items, 4000),
   timeline: oneOf(offerForm.fields.timeline.options),
   files: z.array(uploadedFile).max(10).optional(),
@@ -72,6 +73,8 @@ export const contactSchema = z.object({
   phone: optional(40),
   organization: optional(200),
   message: required(fieldNouns.message, 4000),
+  /** Hidden field: `heal365` from the Heal365 access form. */
+  topic: z.enum(["heal365"]).optional(),
 });
 
 export const schemas = {

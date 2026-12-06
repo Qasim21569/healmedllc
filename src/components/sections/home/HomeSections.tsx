@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { heal365 as heal365Page } from "@/content/heal365";
 import { home } from "@/content/home";
 import { storeCtas } from "@/content/site";
 import { Section } from "@/components/layout/Section";
@@ -7,38 +9,60 @@ import { PulseSteps } from "@/components/ui/PulseSteps";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MaskText } from "@/components/ui/MaskText";
 import { Reveal } from "@/components/ui/Reveal";
+import { RevealImage } from "@/components/ui/RevealImage";
+import { publicFileExists } from "@/lib/public-files";
 import { SectionHead } from "@/components/sections/SectionHead";
 
 /**
- * Home HEAL 365 promo (brand), in the old "We buy" slot (client call,
- * 2026-11-28). Big wordmark left; h2, body and button right. The button goes
- * to Contact until the portal URL is set in `home.heal365.url`.
+ * Home Heal365 band (brand), in the old "We buy" slot (batch 3). Wordmark,
+ * h2, body and two buttons; the device screenshot sits on the right once
+ * /public/heal365/device.webp exists, otherwise the layout stays text-only.
  */
 export function Heal365() {
-  const { heal365 } = home;
+  const band = home.heal365;
+  const { screenshots } = heal365Page;
+  const hasShot = publicFileExists(screenshots.device.src);
   return (
     <Section theme="brand" labelledBy="heal365-title">
       <div className="grid grid-cols-1 gap-x-gutter gap-y-10 md:grid-cols-[1fr_1fr] md:items-end">
         <div className="flex flex-col gap-6">
-          <Eyebrow>{heal365.eyebrow}</Eyebrow>
-          <MaskText as="p" className="type-display text-ink" lines={[heal365.wordmark]} />
+          <Eyebrow>{band.eyebrow}</Eyebrow>
+          <MaskText as="p" className="type-display text-ink" lines={[band.wordmark]} />
+          {hasShot && (
+            <MaskText as="h2" id="heal365-title" className="type-h2 text-ink" lines={band.h2} />
+          )}
         </div>
         <div className="flex flex-col gap-6">
-          <MaskText as="h2" id="heal365-title" className="type-h2 text-ink" lines={heal365.h2} />
+          {hasShot ? (
+            <RevealImage className="relative aspect-[4/3] overflow-hidden rounded-card">
+              <Image
+                src={screenshots.device.src}
+                alt={screenshots.deviceAlt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top"
+              />
+            </RevealImage>
+          ) : (
+            <MaskText as="h2" id="heal365-title" className="type-h2 text-ink" lines={band.h2} />
+          )}
           <MaskText
             as="p"
             className="type-lead max-w-[42ch] text-body"
-            lines={heal365.body}
+            lines={band.body}
             delay={0.1}
           />
-          <Reveal delay={0.2}>
-            {heal365.url ? (
-              <Button href={heal365.url} external icon="arrow-up-right">
-                {heal365.ctaLive}
+          <Reveal delay={0.2} className="flex flex-col gap-3 sm:flex-row">
+            {band.ctas.map((cta, i) => (
+              <Button
+                key={cta.href}
+                href={cta.href}
+                external={cta.external}
+                variant={i === 0 ? "primary" : "outline"}
+              >
+                {cta.label}
               </Button>
-            ) : (
-              <Button href={heal365.cta.href}>{heal365.cta.label}</Button>
-            )}
+            ))}
           </Reveal>
         </div>
       </div>

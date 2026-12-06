@@ -1,8 +1,7 @@
-import { shop } from "@/content/shop";
+import { categoryStoreCtas, shop } from "@/content/shop";
 import { Section } from "@/components/layout/Section";
 import { HealForm } from "@/components/forms/HealForm";
 import { PageHero } from "@/components/sections/PageHero";
-import { storeCtas } from "@/content/site";
 import { BreakoutTile } from "@/components/ui/BreakoutTile";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -16,12 +15,11 @@ export const metadata = pageMetadata("/shop");
 
 /**
  * Shop. No signature.
- * Rhythm: brand → light → surface (stores, only once URLs exist) → tint → (brand footer).
+ * Rhythm: brand → light → surface (stores) → tint → (brand footer).
  */
 export default function Page() {
   const { categories, stores, stockCheck } = shop;
   const liveStores = stores.cards.flatMap((c) => (c.url ? [{ ...c, url: c.url }] : []));
-  const categoryStores = storeCtas(categories.storeLabels);
 
   return (
     <>
@@ -30,34 +28,37 @@ export default function Page() {
       <Section theme="light" label={categories.eyebrow}>
         <Eyebrow>{categories.eyebrow}</Eyebrow>
         <ul className="-mx-margin-edge mt-[calc(var(--s-section-gap)*0.3)] flex snap-x snap-mandatory gap-gutter overflow-x-auto px-margin-edge pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
-          {categories.items.map((item, i) => (
-            <li key={item.id} id={item.id} className="w-[78%] shrink-0 snap-start md:w-auto">
-              <BreakoutTile
-                title={item.title}
-                photo={item.photo}
-                href={categories.fallbackHref}
-                sizes="(min-width: 768px) 30vw, 78vw"
-                delay={i * 0.08}
-                titleClassName="type-h3"
-              >
-                <MaskText as="p" className="type-body text-body" lines={item.body} delay={0.1} />
-              </BreakoutTile>
-              {categoryStores.length > 0 && (
-                <Reveal delay={0.15 + i * 0.08} className="mt-5 flex flex-wrap gap-3">
-                  {categoryStores.map((cta, j) => (
-                    <Button
-                      key={cta.href}
-                      href={cta.href}
-                      external
-                      variant={j === 0 ? "primary" : "outline"}
-                    >
-                      {cta.label}
-                    </Button>
-                  ))}
-                </Reveal>
-              )}
-            </li>
-          ))}
+          {categories.items.map((item, i) => {
+            const categoryStores = categoryStoreCtas(item);
+            return (
+              <li key={item.id} id={item.id} className="w-[78%] shrink-0 snap-start md:w-auto">
+                <BreakoutTile
+                  title={item.title}
+                  photo={item.photo}
+                  href={categories.fallbackHref}
+                  sizes="(min-width: 768px) 30vw, 78vw"
+                  delay={i * 0.08}
+                  titleClassName="type-h3"
+                >
+                  <MaskText as="p" className="type-body text-body" lines={item.body} delay={0.1} />
+                </BreakoutTile>
+                {categoryStores.length > 0 && (
+                  <Reveal delay={0.15 + i * 0.08} className="mt-5 flex flex-wrap gap-3">
+                    {categoryStores.map((cta, j) => (
+                      <Button
+                        key={cta.href}
+                        href={cta.href}
+                        external
+                        variant={j === 0 ? "primary" : "outline"}
+                      >
+                        {cta.label}
+                      </Button>
+                    ))}
+                  </Reveal>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

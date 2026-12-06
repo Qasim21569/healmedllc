@@ -4,6 +4,14 @@ import { site } from "@/content/site";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? site.url).replace(/\/$/, "");
 
+/**
+ * Only the production deployment is indexed (CHANGES-BATCH-3 §10.4). Preview
+ * deployments and healmedllc.vercel.app get `noindex` and a disallow-all
+ * robots.txt so they never compete with healmedllc.com. Read at build time;
+ * Vercel builds each deployment with its own VERCEL_ENV.
+ */
+export const INDEXABLE = process.env.VERCEL_ENV === "production";
+
 /** Root metadata: base URL, title template, defaults. */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,7 +32,7 @@ export const rootMetadata: Metadata = {
     title: seo["/"].title,
     description: seo["/"].description,
   },
-  robots: { index: true, follow: true },
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 /** File-based share image (app/opengraph-image.tsx), restated per route: a page's
