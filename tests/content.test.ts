@@ -150,6 +150,14 @@ describe("source files", () => {
     const bad = src.filter((f) => /mask-size|maskSize/.test(readFileSync(f, "utf8")));
     expect(bad).toEqual([]);
   });
+
+  it("never ends a text line mask at inset(0), which cuts descenders", () => {
+    // Line-mask reveals must open to CLIP_OPEN (lib/motion.ts), past the line box.
+    const textMasks = src.filter((f) => /MaskText\.tsx$/.test(f));
+    expect(textMasks.length).toBeGreaterThanOrEqual(2);
+    const bad = textMasks.filter((f) => /inset\(0%? 0%? 0%? 0%?\)/.test(readFileSync(f, "utf8")));
+    expect(bad).toEqual([]);
+  });
 });
 
 describe("service pages", () => {

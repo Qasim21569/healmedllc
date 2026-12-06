@@ -3,7 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { EASE } from "@/lib/motion";
+import { CLIP_OPEN, EASE } from "@/lib/motion";
 
 /**
  * SwapMaskText, port of brahma-web (Elementis `MaskTextClient`). Used only in I6.
@@ -46,7 +46,7 @@ export function SwapMaskText({
       y: forward ? "100%" : "-100%",
       clipPath: forward ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)",
     },
-    animate: { y: "0%", clipPath: "inset(0% 0% 0% 0%)", transition: { ease: EASE, duration } },
+    animate: { y: "0%", clipPath: CLIP_OPEN, transition: { ease: EASE, duration } },
     exit: (custom: boolean) => ({
       y: custom ? "-100%" : "100%",
       clipPath: custom ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)",

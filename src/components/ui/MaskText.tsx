@@ -6,7 +6,7 @@ import type { Lines } from "@/content/types";
 import { useIntroReleased } from "@/hooks/useIntroReleased";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { EASE } from "@/lib/motion";
+import { CLIP_OPEN, EASE } from "@/lib/motion";
 
 const tags = {
   h1: motion.h1,
@@ -23,9 +23,9 @@ export type MaskTextTag = keyof typeof tags;
 /**
  * MaskText (T1), port of brahma-web / Elementis.
  *
- * Each line animates `y: 100% → 0%` with `clipPath: inset(0 0 100% 0) → inset(0)`,
+ * Each line animates `y: 100% → 0%` with `clipPath: inset(0 0 100% 0) → CLIP_OPEN`,
  * staggered by the parent. No overflow wrapper: the clip-path masks, and at
- * rest it is `inset(0)` so descenders are never cut.
+ * rest it opens past the line box (`CLIP_OPEN`) so descenders are never cut.
  *
  * `lines` is a `Lines` object (hand-set desktop + optional mobile breaks; the
  * desktop array renders on the server and mobile swaps in after hydration, the
@@ -82,7 +82,7 @@ export function MaskText({
     initial: { y: "100%", clipPath: "inset(0% 0% 100% 0%)" },
     inView: {
       y: "0%",
-      clipPath: "inset(0% 0% 0% 0%)",
+      clipPath: CLIP_OPEN,
       transition: { ease: EASE, duration: reduced ? 0 : 0.8 },
     },
   };
