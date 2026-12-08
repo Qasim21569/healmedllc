@@ -50,4 +50,5 @@ To replace a photo: drop the new file in `public/photos/` and update `src`, `alt
 | 49 | https://images.unsplash.com/photo-1743836798811-6208a08233c9 | Unsplash License |
 | 50 | https://images.unsplash.com/photo-1764046155497-ad7e50737ffa | Unsplash License |
 | 51 | https://images.unsplash.com/photo-1781710524270-f0751ed0c32e | Unsplash License |
+| 52 | https://images.unsplash.com/photo-1516549655169-df83a0774514 | Unsplash License |
 | map | OpenStreetMap tiles, violet tint | ODbL, credit on image |

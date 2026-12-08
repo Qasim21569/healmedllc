@@ -59,11 +59,16 @@ const slots = {
   49: ["photo-1743836798811-6208a08233c9", "r45", "centre"],
   50: ["photo-1764046155497-ad7e50737ffa", "r45"],
   51: ["photo-1781710524270-f0751ed0c32e", "r45", "centre"],
+  // 2026-12-09: Asset Disposition hero (operating room equipment). The box
+  // [left, top, width] in source fractions crops out a hand at the right edge.
+  52: ["photo-1516549655169-df83a0774514", "r219", [0, 0.165, 0.933]],
 };
 // Optional: SLOTS=24,25 node scripts/fetch-stock-photos.mjs <dir> to (re)build only those.
 const only = process.env.SLOTS?.split(",");
 if (only) for (const k of Object.keys(slots)) if (!only.includes(k)) delete slots[k];
 const report = {};
+// `focus`: "centre", or a crop box [left, top, width] as fractions of the
+// source (height follows the slot ratio); otherwise sharp's "attention" crop.
 for (const [slot, [id, ratio, focus]] of Object.entries(slots)) {
   const raw = `${SRC}/${id}.jpg`;
   if (!existsSync(raw)) {
@@ -80,7 +85,16 @@ for (const [slot, [id, ratio, focus]] of Object.entries(slots)) {
   let q = 74,
     buf;
   do {
-    buf = await sharp(raw)
+    let img = sharp(raw);
+    if (Array.isArray(focus)) {
+      const [l, t, fw] = focus;
+      const left = Math.round(meta.width * l);
+      const top = Math.round(meta.height * t);
+      const width = Math.round(meta.width * fw);
+      const height = Math.min(Math.round((width * h) / w), meta.height - top);
+      img = img.extract({ left, top, width, height });
+    }
+    buf = await img
       .resize(tw, th, { fit: "cover", position: focus === "centre" ? "centre" : "attention" })
       .webp({ quality: q })
       .toBuffer();

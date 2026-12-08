@@ -26,7 +26,7 @@ export const disposition = {
       { label: "Get an offer", href: "#offer" },
       { label: "See what we buy", href: "#buy" },
     ],
-    photo: "18",
+    photo: "52",
   } satisfies PageHeroContent,
 
   whatWeBuy: {

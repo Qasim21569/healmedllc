@@ -69,6 +69,7 @@ export type PhotoId =
   | "49"
   | "50"
   | "51"
+  | "52"
   | "map";
 
 export type PhotoBackdrop = "ice" | "lilac" | "violet" | "none";

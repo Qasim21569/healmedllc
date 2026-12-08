@@ -476,6 +476,15 @@ export const photos: Record<PhotoId, PhotoEntry> = {
     backdrop: "none",
     cutout: false,
   },
+  "52": {
+    src: "/photos/p52.webp",
+    alt: "Operating room with surgical lights, equipment booms, monitors and an operating table",
+    subject: "Asset Disposition hero",
+    width: 2400,
+    height: 1029,
+    backdrop: "none",
+    cutout: false,
+  },
   map: {
     src: "/photos/pmap.webp",
     alt: "Map of the area around 8315 Grandstaff Dr, Sacramento",
