@@ -47,9 +47,9 @@ export const site = {
       street: "8315 Grandstaff Dr",
       city: "Sacramento",
       region: "CA",
-      postalCode: "95818",
+      postalCode: "95823",
       country: "US",
-      oneLine: "8315 Grandstaff Dr, Sacramento, CA 95818",
+      oneLine: "8315 Grandstaff Dr, Sacramento, CA 95823",
     },
     hours: null as Pending<string>, // [confirm] business hours
   },

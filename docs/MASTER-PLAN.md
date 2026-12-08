@@ -5,7 +5,7 @@
 
 ## 1. Context
 
-- **Company:** Heal Med LLC, brand **HEAL**. 8315 Grandstaff Dr, Sacramento, CA 95818 · (347) 837-9746 · info@healmedllc.com.
+- **Company:** Heal Med LLC, brand **HEAL**. 8315 Grandstaff Dr, Sacramento, CA 95823 · (347) 837-9746 · info@healmedllc.com.
 - **Founder:** Ahmed Kharodia, biomedical engineer. Small team, engineer-led.
 - **What they do:** plan hospital equipment (consultation, capital planning, asset management with a CMMS partner), buy retired equipment (asset disposition), service it (ventilators, ultrasound, histology, more coming), and sell tested equipment, cables, parts and batteries via eBay and DOTmed.
 - **Brand line:** Providing a second life to your asset.

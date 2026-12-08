@@ -35,7 +35,7 @@ export const privacy: LegalPage = {
       body: {
         desktop: [
           "This website is operated by Heal Med LLC,",
-          "8315 Grandstaff Dr, Sacramento, CA 95818.",
+          "8315 Grandstaff Dr, Sacramento, CA 95823.",
           "We plan, buy, service and resell medical",
           "equipment for healthcare facilities",
           "across the United States.",

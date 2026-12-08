@@ -27,7 +27,7 @@ export const contact = {
     map: {
       photo: "map" as PhotoId,
       label: "Open in Google Maps",
-      href: "https://www.google.com/maps/search/?api=1&query=8315+Grandstaff+Dr%2C+Sacramento%2C+CA+95818",
+      href: "https://www.google.com/maps/search/?api=1&query=8315+Grandstaff+Dr%2C+Sacramento%2C+CA+95823",
     },
   },
 } as const;

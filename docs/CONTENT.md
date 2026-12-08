@@ -23,7 +23,7 @@ Short declarative headlines. Engineer-precise, calm body copy. Sentence case eve
 - **Header button:** Sell equipment → `/asset-disposition#offer`
 - **Footer CTA:** Retiring equipment? Let's give it a second life. Buttons: Request a consultation (→ `/contact`), Call (347) 837-9746
 - **Footer columns:** Services (Equipment Planning, Asset Disposition, Service) · Company (Our story, Team, Careers) · Shop (Cables, Parts, Batteries, eBay store, DOTmed store)
-- **Footer details:** 8315 Grandstaff Dr, Sacramento, CA 95818 · info@healmedllc.com
+- **Footer details:** 8315 Grandstaff Dr, Sacramento, CA 95823 · info@healmedllc.com
 - **Legal row:** © {year} Heal Med LLC · Privacy · Terms · LinkedIn [need URL] · Instagram [need URL]
 - **Stores:** eBay store URL [need] · DOTmed listings URL [need]
 
@@ -143,7 +143,7 @@ Short declarative headlines. Engineer-precise, calm body copy. Sentence case eve
 
 - H1: Let's talk. Lead: Tell us what you have, what you need or what's broken.
 - Form: I'm looking to (Sell equipment / Buy equipment / Get service / Plan equipment / Something else) · Name* · Work email* · Phone · Organization · Message*. Button: Send message. Note: Protected by an invisible spam check. We reply by email.
-- Details card (heading "Heal Med LLC"): Call (347) 837-9746 · Email info@healmedllc.com · Visit 8315 Grandstaff Dr, Sacramento, CA 95818 · Hours [confirm]
+- Details card (heading "Heal Med LLC"): Call (347) 837-9746 · Email info@healmedllc.com · Visit 8315 Grandstaff Dr, Sacramento, CA 95823 · Hours [confirm]
 - Map: violet-tinted static map of the address.
 
 ## Form states (all forms)
